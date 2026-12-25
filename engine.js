@@ -66,7 +66,7 @@ const pool = [],
 for (const l of lessons) {
   l.d = Number(l.id[0]);
   l.objective = l.id.replace(/[a-z]$/, '');
-  l.cards.forEach(([term, stem], j) => {
+  l.cards.forEach(([term, stem, why], j) => {
     const id = l.id + 'c' + j;
     const item = {
       id,
@@ -76,13 +76,13 @@ for (const l of lessons) {
       stem,
       options: l.cards.map((x) => x[0]),
       key: j,
-      why: l.body,
+      why,
       term,
     };
     pool.push(item);
     cards.push(item);
   });
-  l.cases.forEach(([stem, right, a, b, c, why, year], j) =>
+  l.cases.forEach(([stem, right, a, b, c, why, extra], j) =>
     pool.push({
       id: l.id + 's' + j,
       uid: l.id,
@@ -92,7 +92,8 @@ for (const l of lessons) {
       options: [right, a, b, c],
       key: 0,
       why,
-      year,
+      year: typeof extra === 'number' ? extra : undefined,
+      alternatives: Array.isArray(extra) ? extra : undefined,
     }),
   );
 }
@@ -162,16 +163,48 @@ function seeded(n) {
     return n / 4294967296;
   };
 }
-function mockQuestions(version, n, form = 'mix') {
+// Keep the short mixed quiz broad, even for domains with very few lessons.
+function mixedQuiz(version, stats) {
+  const candidates = available(version);
+  const picked = [];
+  const take = (kind, d) => {
+    const choices = shuffle(
+      candidates.filter((q) => q.kind === kind && (!d || q.d === d) && !picked.some((x) => x.uid === q.uid)),
+    );
+    picked.push(choices.find((q) => !stats[q.id]) || choices[0]);
+  };
+  shuffle(domains).forEach((d, i) => take(i < 6 ? 'case' : 'recall', d));
+  take('recall');
+  take('recall');
+  return shuffle(picked);
+}
+// Apply this within a domain so coverage stays fixed as the learner makes progress.
+function newFirst(items, n, stats) {
+  const fresh = items.filter((q) => !stats[q.id]);
+  const unique = balanced(fresh, n);
+  if (unique.length === n) return unique;
+  const seen = balanced(
+    items.filter((q) => stats[q.id]),
+    items.length,
+  );
+  seen.sort((a, b) => stats[a.id].time - stats[b.id].time);
+  return shuffle([...unique, ...seen.slice(0, n - unique.length)]);
+}
+function mockQuestions(version, n, form = 'mix', stats = {}) {
   const counts = allocation(version, n),
     bank = available(version);
   return shuffle(
     domains.flatMap((d, i) => {
       const choose = bank.filter((q) => q.d === d),
         k = counts[i];
-      if (form === 'mix') return balanced(choose, k);
+      if (form === 'mix') return newFirst(choose, k, stats);
       const rng = seeded(42131 + version + d);
-      const order = balanced(choose, choose.length, rng);
+      // New comparison exercises must not change the two existing fixed forms.
+      const order = balanced(
+        choose.filter((q) => !q.alternatives),
+        choose.length,
+        rng,
+      );
       // Share scenarios and recall questions across the two forms.
       const cases = order.filter((q) => q.kind === 'case'),
         facts = order.filter((q) => q.kind === 'recall');
@@ -203,12 +236,14 @@ function buildRun(label, items, version, minutes = 0) {
 function score(run) {
   let correct = 0,
     wrong = [],
+    unanswered = [],
     byDomain = {},
     byLesson = {};
   run.ids.forEach((id, i) => {
     const q = questions[id],
       good = run.answers[i] === q.key;
     if (good) correct++;
+    else if (run.answers[i] == null) unanswered.push(id);
     else wrong.push(id);
     for (const [map, key] of [
       [byDomain, q.d],
@@ -219,11 +254,13 @@ function score(run) {
       if (good) tally.c++;
     }
   });
-  return { correct, wrong, byDomain, byLesson, percent: pct(correct, run.ids.length) };
+  return { correct, wrong, unanswered, byDomain, byLesson, percent: pct(correct, run.ids.length) };
 }
 function finishRun(p, run, now = Date.now()) {
   const result = score(run);
   for (const [i, id] of run.ids.entries()) {
+    // Blanks cost points on this timed form but give no evidence about knowledge.
+    if (run.answers[i] == null) continue;
     const stat = (p.stats[id] ||= { attempt: 0, right: 0 });
     stat.attempt++;
     stat.ok = run.answers[i] === questions[id].key;
@@ -231,12 +268,37 @@ function finishRun(p, run, now = Date.now()) {
     stat.time = now;
   }
   run.end = now;
+  run.separateBlanks = true;
   delete run.order;
   delete run.selected;
   p.runs.unshift(run);
   p.runs.length = Math.min(50, p.runs.length);
   p.active = null;
   return result;
+}
+// Repair earlier timed sessions only where retained history proves the prior
+// attempt count and answer. Never erase older work outside the history window.
+function separateOldBlanks(progress) {
+  const legacy = progress.runs.filter((r) => r.until && !r.separateBlanks);
+  if (!legacy.length) return;
+  const blanks = new Set(legacy.flatMap((r) => score(r).unanswered));
+  for (const id of blanks) {
+    const stat = progress.stats[id];
+    if (!stat) continue;
+    const history = progress.runs.filter(
+      (r) => r.ids.includes(id) && (!r.separateBlanks || r.answers[r.ids.indexOf(id)] != null),
+    );
+    if (history.length !== stat.attempt) continue;
+    const done = history.filter((r) => r.answers[r.ids.indexOf(id)] != null);
+    if (!done.length) delete progress.stats[id];
+    else {
+      const latest = done[0];
+      stat.attempt = done.length;
+      stat.time = latest.end;
+      stat.ok = latest.answers[latest.ids.indexOf(id)] === questions[id].key;
+    }
+  }
+  for (const r of legacy) r.separateBlanks = true;
 }
 function rateCard(p, id, good, now = Date.now()) {
   const prior = p.cards[id]?.level || 0;

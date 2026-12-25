@@ -1806,3 +1806,36 @@ p.example {
     top: 5px;
   }
 }
+.guideStart {
+  margin-bottom: 20px;
+}
+.guideStart p {
+  margin: 5px 0 0;
+}
+.guideLinks {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin-top: 16px;
+  gap: 10px 23px;
+}
+.lesson .recall p {
+  margin: 6px 0 0;
+}
+.feedback .compare {
+  padding: 0 0 14px;
+}
+.feedback .compare summary {
+  color: var(--teal);
+}
+.feedback .compare p {
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  .guideStart .grow {
+    flex-basis: 100%;
+  }
+  .guideLinks {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

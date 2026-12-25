@@ -94,9 +94,56 @@ let p = newProgress(),
   deck = null,
   renderingTimer = 0,
   msgTimer = 0;
+// Store only identifiers so a resumed deck always uses the current explanations.
+function deckState(d) {
+  if (!d || d.i >= d.list.length) return null;
+  return {
+    i: d.i,
+    list: d.list.map((q) => q.id),
+    again: d.again.map((q) => q.id),
+    known: d.known,
+    skipped: d.skipped.map((q) => q.id),
+    flipped: d.flipped,
+  };
+}
+function restoreDeck(d) {
+  const valid = (a) =>
+    Array.isArray(a) &&
+    a.length <= cards.length &&
+    new Set(a).size === a.length &&
+    a.every((k) => typeof k === 'string' && Object.hasOwn(questions, k) && questions[k].kind === 'recall');
+  if (
+    !d ||
+    !valid(d.list) ||
+    !valid(d.again) ||
+    !valid(d.skipped) ||
+    !Number.isInteger(d.i) ||
+    d.i < 0 ||
+    d.i >= d.list.length ||
+    !Number.isInteger(d.known) ||
+    d.known < 0 ||
+    d.known + d.again.length + d.skipped.length !== d.i
+  )
+    return null;
+  const prior = new Set(d.list.slice(0, d.i));
+  if (![...d.again, ...d.skipped].every((k) => prior.delete(k))) return null;
+  const mapped = (list) => list.map((id) => questions[id]);
+  return {
+    list: mapped(d.list),
+    i: d.i,
+    again: mapped(d.again),
+    known: d.known,
+    flipped: d.flipped === true,
+    skipped: mapped(d.skipped),
+  };
+}
 try {
   const saved = JSON.parse(localStorage.getItem(progressKey));
-  if (saved?.version === 1) p = { ...p, ...saved };
+  if (saved?.version === 1) {
+    p = { ...p, ...saved };
+    separateOldBlanks(p);
+    deck = restoreDeck(p.deck);
+  }
 } catch {
   warn();
 }
@@ -104,6 +151,7 @@ function warn() {
   $('storage').textContent = 'Browser storage is unavailable. Export a backup before closing this tab.';
 }
 function persist() {
+  p.deck = deckState(deck);
   try {
     localStorage.setItem(progressKey, JSON.stringify(p));
   } catch {
@@ -225,13 +273,16 @@ async function importBackup(e) {
       Array.isArray(r.ids) &&
       r.ids.length > 0 &&
       r.ids.length <= pool.length &&
+      new Set(r.ids).size === r.ids.length &&
       r.ids.every((k) => typeof k === 'string' && Object.hasOwn(questions, k)) &&
       Array.isArray(r.answers) &&
+      r.answers.length <= r.ids.length &&
       r.answers.every((a) => a === null || [0, 1, 2, 3].includes(a)) &&
       Array.isArray(r.marked) &&
       r.marked.every((a) => r.ids.includes(a)) &&
       Number.isFinite(r.start) &&
-      Number.isFinite(r.until);
+      Number.isFinite(r.until) &&
+      (!r.until || r.until > r.start);
     v.runs = t.runs.filter((r) => validRun(r) && Number.isFinite(r.end)).slice(0, 50);
     const a = t.active;
     if (
@@ -240,10 +291,15 @@ async function importBackup(e) {
       a.pos >= 0 &&
       a.pos < a.ids.length &&
       [null, 0, 1, 2, 3].includes(a.selected) &&
-      a.order?.length === a.ids.length &&
-      a.order.every((o) => Array.isArray(o) && o.slice().sort().join('') === '0123')
+      Array.isArray(a.order) &&
+      (a.answers.length === a.pos ||
+        (!a.until && a.answers.length === a.pos + 1 && a.answers[a.pos] === a.selected)) &&
+      a.order.length === a.ids.length &&
+      a.order.every((o) => Array.isArray(o) && o.length === 4 && [0, 1, 2, 3].every((n) => o.includes(n)))
     )
       v.active = a;
+    separateOldBlanks(v);
+    v.deck = deckState(restoreDeck(t.deck));
     imported = v;
     dialog(
       'Replace this device’s progress?',
@@ -365,14 +421,25 @@ function home() {
       : '') +
     `<div class="cover">${heroArt()}<div class="heroCopy">${eyebrow('<i></i>' + hero[0])}<h2>${hero[1]}</h2><p>${hero[2]}</p><div class="row">${hero[3]}${go('outline', icon('book', 17) + ' Exam guide', 'btn glass')}</div></div></div>
  <div class="layout"><div class="stack">${rowTitle('Study by domain', go('learn', 'All lessons ' + icon('right', 15), 'textlink'))}<div class="panel flush">${domains.map(domainRow).join('')}</div></div>
- <aside class="stack">${progressPanel()}<section class="panel">${rowTitle('Quick practice')}${quick('bolt', 'Mixed quiz', '10 questions · All domains', 'quick')}${quick('cards', 'Flashcard review', pending().length ? pending().length + ' due now' : '10 cards · Spaced review', 'daily')}${quick('target', 'Scenarios', '10 real-world decisions', 'scenarios')}${quick('clock', 'Timed mock', 'Choose an exam length', 'route:mock')}</section>
+ <aside class="stack">${progressPanel()}<section class="panel">${rowTitle('Quick practice')}${quick('bolt', 'Mixed quiz', '10 questions · All domains', 'quick')}${quick('cards', 'Flashcard review', pending().length ? Math.min(10, pending().length) + ' due in this set' : '10 cards · Spaced review', 'daily')}${quick('target', 'Scenarios', '10 real-world decisions', 'scenarios')}${quick('clock', 'Timed mock', 'Choose an exam length', 'route:mock')}</section>
  <div class="panel hint"><h3>Official study materials</h3><p>${ed() === 2027 ? 'The new outline takes effect April 15, 2027.' : 'Taking the exam on or after April 15, 2027? Select the updated outline above.'}</p>${src(ed() === 2027 ? 'next' : 'current', 'Exam outline PDF')}${src('book', 'Official Study Guide · 10th ed.')}${ed() === 2027 ? src('book11', '11th edition listing') : ''}</div></aside></div>`
   );
+}
+function studyStart() {
+  const first = lessons.find((l) => !p.read[l.id]);
+  const last = unit[p.resume];
+  const next = last && !p.read[last.id] ? last : first;
+  const brandNew = !last && !readCount(lessons);
+  return `<section class="panel guideStart"><div class="row spread"><div class="grow"><h2>${brandNew ? 'Start with one lesson' : next ? 'Continue your study guide' : 'Revisit your study guide'}</h2>
+  <p>${brandNew ? 'Read the example, try four cards from memory, then take the lesson quiz.' : next ? obj(next) : 'Use your practice results to choose what to review.'}</p></div>
+  ${next ? go('lesson/' + next.id, (brandNew ? 'Start lesson 1.1' : 'Open lesson ' + next.id) + icon('arrow', 16), 'btn small') : go('review', 'Review plan', 'btn small')}</div>
+  <div class="row guideLinks">${src('book', 'Official Study Guide · 10th ed.')}${src(ed() === 2027 ? 'next' : 'current', 'ISC2 outline · PDF')}${go('library/Study', 'Study strategies', 'textlink')}</div></section>`;
 }
 function outline() {
   const v = ed();
   return (
     pageHeading('Exam guide', 'Choose the outline that applies on your exam date.', dateButton()) +
+    studyStart() +
     `<div class="layout"><div class="stack"><section class="panel">
  ${rowTitle('CISSP at a glance', tag(v + ' outline'))}
  <div class="facts"><div><b>3 hours</b>Maximum time</div><div><b>100-150</b>Items</div><div><b>700 / 1,000</b>Scaled pass score</div></div>
@@ -409,6 +476,7 @@ function learn(d = 0) {
       d ? bigIdea[d - 1] : '68 lessons mapped to 62 ISC2 objectives. Study in order or choose a domain.',
       dateButton(),
     ) +
+    (d ? '' : studyStart()) +
     `<div class="row learnTools">${chooseDomain(d, 'browse')}${act('search', icon('search', 16) + ' Search topics', 'btn soft')}${go('outline', 'Exam guide ' + icon('right', 15), 'textlink')}</div>
  ${banner()}${inDomain(
    domains.map((d) => ({ d })),
@@ -455,7 +523,7 @@ function lesson(id) {
  <div class="layout"><article class="stack"><section class="panel lesson">${eyebrow('Objective ' + l.objective + ' · Domain ' + l.d + ' · ' + weights[ed()][l.d - 1] + '%')}<h1>${esc(l.title)}</h1><p class="lead">${esc(l.body)}</p>
  <div class="notice"><strong>How to decide</strong><p>${esc(l.tip)}</p></div>
  <h2>Worked example</h2><p class="example">${esc(l.example)}</p><h2>Test your recall</h2><p>Answer aloud before opening each prompt.</p>
- ${l.cards.map(([term, q]) => `<details class="recall"><summary>${esc(q)}</summary><strong>${esc(term)}</strong></details>`).join('')}
+ ${l.cards.map(([term, q, why]) => `<details class="recall"><summary>${esc(q)}</summary><strong>${esc(term)}</strong><p>${esc(why)}</p></details>`).join('')}
  <div class="row between">${act('complete:' + id, icon('check', 17) + (p.read[id] ? 'Lesson complete' : 'Mark complete'), 'btn ' + (p.read[id] ? 'soft' : ''))}${nxt ? go('lesson/' + nxt.id, 'Next lesson ' + icon('arrow', 16), 'textlink') : go('review', 'Review plan', 'textlink')}</div></section>
  <section class="panel"><h2>In your own words</h2><p>What clue would change your answer?</p><textarea id="note" data-id="${id}" rows="3" maxlength="2000" aria-label="Personal study notes" placeholder="Saved only in this browser">${esc(p.notes[id])}</textarea></section>
  <div class="row spread">${prev ? go('lesson/' + prev.id, icon('back', 15) + ' Previous', 'textlink') : ''}${go('learn/' + l.d, 'Domain lessons ' + icon('layers', 16), 'textlink')}</div></article>
@@ -489,7 +557,8 @@ function createDeck(key) {
     toast('No cards in this selection yet.');
     return;
   }
-  deck = { key, list, i: 0, flipped: false, again: [], known: 0 };
+  deck = { list, i: 0, flipped: false, again: [], skipped: [], known: 0 };
+  persist();
   navigate('cards/study');
 }
 const bookmark = (q) =>
@@ -497,12 +566,22 @@ const bookmark = (q) =>
 function flash(study) {
   if (study === 'study' && deck) {
     const { i, list, flipped, known, again } = deck;
-    if (i >= list.length)
-      return `<div class="narrow">${empty('Deck complete', known + ' recalled · ' + again.length + ' to revisit. Items marked Again are due in 10 minutes.', `<div class="row centered">${again.length ? act('again', 'Retry ' + again.length + ' now') : ''}${go('cards', 'All decks', 'btn soft')}</div>`)}</div>`;
+    if (i >= list.length) {
+      const remaining = again.length + deck.skipped.length;
+      const summary = [
+        known + ' recalled',
+        again.length + ' marked Again',
+        deck.skipped.length + ' skipped',
+      ].join(' · ');
+      const detail =
+        (again.length ? ' Cards marked Again are due in 10 minutes.' : '') +
+        (deck.skipped.length ? ' Skips leave your review dates unchanged.' : '');
+      return `<div class="narrow">${empty('Deck complete', summary + '.' + detail, `<div class="row centered">${remaining ? act('again', 'Retry ' + remaining + ' now') : ''}${go('cards', 'All decks', 'btn soft')}</div>`)}</div>`;
+    }
     const q = list[i],
       l = unit[q.uid];
     return `<div class="narrow"><div class="row spread crumb">${go('cards', icon('back', 16) + ' Decks', 'textlink')}<b>${i + 1} / ${list.length}</b>${bookmark(q)}</div>${bar(i, list.length)}
-  <button class="panel flash" data-a="flip">${eyebrow('Domain ' + q.d + ' · ' + (flipped ? 'Answer' : 'Recall'))}<h2>${esc(flipped ? q.term : q.stem)}</h2>${flipped ? `<p>${esc(q.stem)}</p><p class="smallprint">${esc(l.tip)}</p>` : ''}<span class="textlink">${icon('review', 16)} ${flipped ? 'Show question' : 'Tap to reveal'}</span></button>
+  <button class="panel flash" data-a="flip">${eyebrow('Domain ' + q.d + ' · ' + (flipped ? 'Answer' : 'Recall'))}<h2>${esc(flipped ? q.term : q.stem)}</h2>${flipped ? `<p>${esc(q.why)}</p><p class="smallprint">${esc(q.stem)}</p>` : ''}<span class="textlink">${icon('review', 16)} ${flipped ? 'Show question' : 'Tap to reveal'}</span></button>
   <div class="row spread">${flipped ? act('rate:again', 'Again · 10 min', 'btn soft') + act('rate:good', 'Got it · ' + [1, 3, 7, 14, 30, 60, 60][p.cards[q.id]?.level || 0] + 'd') : act('skipcard', 'Skip', 'btn soft') + act('flip', 'Show answer ' + icon('arrow', 17))}</div>
   <div class="gap">${linkStudy(l.id)}</div></div>`;
   }
@@ -569,10 +648,14 @@ function practice(d = 0) {
    ['saved', 'Bookmarked'],
  ])}</select></label></div>
  <label>Quiz length<select id="amt">${options(
-   [5, 10, 20, 25, 50, 100, 150, 420].map((n) => [n, n === 420 ? 'All available' : n + ' questions']),
+   [5, 10, 20, 25, 50, 100, 150, pool.length].map((n) => [
+     n,
+     n === pool.length ? 'All available' : n + ' questions',
+   ]),
    10,
  )}</select></label>
  <div class="row spread"><p id="quantity" aria-live="polite"></p>${act('startcustom', 'Start quiz ' + icon('arrow'), 'btn', 'id="startquiz"')}</div></section>
+ <section class="panel hint"><h2>Compare close answers</h2><p>16 scenarios, two per domain. Choose the best answer, then see how each alternative falls short. Flag any question you guessed so you can revisit it afterward.</p>${act('decisions', 'Practice 16 decisions ' + icon('arrow', 16), 'btn small')}</section>
  <section class="panel"><h2>Domain practice exams</h2><p>20 questions in 24 minutes. Submit one answer at a time and review after the timer stops.</p>${domains.map((d) => act('shortmock:' + d, mark(d) + `<b class="grow">${d}. ${titleFor(d)}</b>${icon('clock', 17)}`, 'listbtn')).join('')}</section></div>
  <aside class="stack"><section class="panel stack tight"><h2>Quick start</h2>${act('diagnostic', '8-domain diagnostic', 'btn soft')}${act('scenarios', '10 scenarios', 'btn soft')}${act('retry', 'Retry missed · ' + missed().length, 'btn soft', missed().length ? '' : 'disabled')}${act('updatequiz', '2027 transition · 8 cases', 'btn soft')}</section>
  <div class="panel hint"><h3>Answer the question asked</h3><p>Identify your role and the decision. Circle the constraint mentally. For a FIRST question, ask which step makes the next one possible. For BEST, compare the remaining risk.</p><p>A specific technical fix can be right when the question asks for a specific control. Avoid automatically picking the broadest answer.</p>${go('library/Practice', 'More practice sets ' + icon('arrow', 16), 'textlink')}</div></aside></div>`
@@ -623,9 +706,9 @@ function mock() {
         ['mix25', 'Sprint · 25 questions · 30 minutes'],
       ],
     )}</select></label>
- <p>Forms A and B use different questions within the same outline. Mixed exams can reuse questions from practice. Options and order are shuffled.</p>
+ <div><b id="unseenCount" aria-live="polite"></b><p id="selectionNote" class="smallprint"></p></div>
  <div class="row spread"><h3>Question distribution</h3>${tag(v + ' weights')}</div><div id="distribution"></div>${act('startmock', icon('clock') + ' Start timed exam')}</div></div>
- <aside class="stack"><section class="panel hint"><h2>Before you start</h2><ul><li>Once submitted, an answer is locked. Bookmark for review afterward.</li><li>The clock keeps running if you leave. Reopen on this browser to resume.</li><li>Unanswered items count as incorrect on submission or timeout.</li><li>Each mock uses fixed-length, single-best-answer questions. Actual CAT scoring and advanced formats differ.</li></ul>${src('cat', 'Official exam rules')}</section><section class="panel"><h2>External exam sets</h2><div class="readlinks">${['official', 'sample', 'quantum', 'boson', 'mobile', 'free2'].map((k) => src(k)).join('')}</div></section></aside></div>`
+ <aside class="stack"><section class="panel hint"><h2>Before you start</h2><ul><li>Once submitted, an answer is locked. Bookmark for review afterward.</li><li>The clock keeps running if you leave. Reopen on this browser to resume.</li><li>Unanswered items score zero. Only submitted answers change your topic accuracy and review plan.</li><li>Each mock uses fixed-length, single-best-answer questions. Actual CAT scoring and advanced formats differ.</li></ul>${src('cat', 'Official exam rules')}</section><section class="panel"><h2>External exam sets</h2><div class="readlinks">${['official', 'sample', 'quantum', 'boson', 'mobile', 'free2'].map((k) => src(k)).join('')}</div></section></aside></div>`
   );
 }
 function formatInfo() {
@@ -639,7 +722,13 @@ function formatInfo() {
   };
 }
 function showDistribution() {
-  const { n } = formatInfo();
+  const { n, form } = formatInfo();
+  const unseen = mockQuestions(ed(), n, form, p.stats).filter((q) => !p.stats[q.id]).length;
+  $('unseenCount').textContent = unseen + ' of ' + n + ' unattempted';
+  $('selectionNote').textContent =
+    form === 'mix'
+      ? 'Each domain uses unattempted questions first, then the ones you answered longest ago. The mix of recall and scenarios can change.'
+      : 'Forms A and B have no questions in common within one outline. Both share questions with other practice modes.';
   $('distribution').innerHTML = allocation(ed(), n)
     .map(
       (x, i) =>
@@ -666,6 +755,8 @@ function startRun(label, items, minutes = 0, version = ed()) {
     };
     return;
   }
+  // Transition questions can also enter via mixed-outline bookmarks or retries.
+  if (items.some((q) => q.year === 2027)) version = 2027;
   p.active = buildRun(label, items, version, minutes);
   persist();
   navigate('session');
@@ -728,7 +819,7 @@ function sourceFor(q) {
     7.2: 'd7',
     7.7: 'd7',
     '7.10': 'd7',
-    7.12: 'd7',
+    7.12: 'exercise',
     '8.2a': 'pipeline',
     '8.2b': 'd8',
     8.3: 'asvs',
@@ -743,14 +834,14 @@ function sourceFor(q) {
     '5.2c0': 'proof',
     '5.2s0': 'identity',
     '5.3s1': 'oidc',
-    '5.3c2': 'oidc',
-    '5.3c3': 'oidc',
+    '5.3c2': 'idtoken',
+    '5.3c3': 'accesstoken',
     '5.4s0': 'abac',
     '5.6s0': 'scim',
-    '5.6s1': 'identity',
+    '5.6s1': 'webauthn',
     '5.6c0': 'identity1',
     '5.6c2': 'scim',
-    '5.6c3': 'identity',
+    '5.6c3': 'webauthn',
     '7.2s1': 'd7',
     '7.10s0': 'backup',
     '7.10s2': 'backup',
@@ -762,19 +853,93 @@ function sourceFor(q) {
     '8.5s1': 'safe',
     '8.5s2': 'log',
     '8.5c1': 'safe',
+    '1.2c3': 'intro',
+    '1.12s1': 'training',
+    '3.5s2': 'airmf',
+    '5.6s2': 'a3',
+    '6.4s2': 'test',
+    '7.10s3': 'p1',
+    '8.1s2': 'ssdf',
+    '1.3s3': 'enterprise',
+    '1.4c0': 'privacybasics',
+    '1.4c1': 'privacybasics',
+    '1.4s1': 'privacybasics',
+    '1.7c0': 'rto',
+    '1.7c1': 'rpo',
+    '1.7s1': 'rpo',
+    '1.7s3': 'rto',
+    '1.11c0': 'depgraph',
+    '1.11c1': 'slsa',
+    '2.1c0': 'mapping',
+    '2.2c2': 'privacyroles',
+    '2.2c3': 'privacyroles',
+    '2.2s2': 'privacyroles',
+    '2.2s3': 'privacyroles',
+    '2.5s2': 'control',
+    '2.6c3': 'cnapp',
+    '2.6s2': 'cnapp',
+    '3.1c0': 'refmon',
+    '3.1c3': 'sod',
+    '3.1s1': 'sod',
+    '3.1s3': 'sod',
+    '3.4s2': 'refmon',
+    '3.5c2': 'cloudmodels',
+    '3.9c0': 'control',
+    '3.9c1': 'control',
+    '3.9c2': 'control',
+    '3.9c3': 'control',
+    '3.9s0': 'control',
+    '3.10c2': 'continuous',
+    '4.1bs3': 'zta',
+    '4.3ac0': 'tls13',
+    '4.3ac1': 'vpn',
+    '4.3ac2': 'ssh',
+    '4.3ac3': 'tls13',
+    '4.3as0': 'tls13',
+    '4.3as1': 'vpn',
+    '4.3as2': 'tls13',
+    '4.3bs0': 'least',
+    '5.3s2': 'saml',
+    '5.3s3': 'accesstoken',
+    '5.5s0': 'sod',
+    '5.6c1': 'ldap',
+    '6.1c2': 'assessplan',
+    '6.1s1': 'assessplan',
+    '6.2bc3': 'confirm',
+    '6.2bs3': 'confirm',
+    '6.4c3': 'confirm',
+    '7.2c3': 'logmgmt',
+    '7.2s0': 'logmgmt',
+    '7.4c0': 'least',
+    '7.4s0': 'sod',
+    '7.10s4': 'drcloud',
+    '7.11s0': 'bc',
+    '8.2ac3': 'slsa',
+    '8.2as2': 'slsa',
+    '8.2bc3': 'depgraph',
+    '8.2bs1': 'deps',
+    '8.3c1': 'verify',
+    '8.4c1': 'cloudmodels',
+    '8.5c0': 'inputcheck',
+    '8.5c2': 'encoding',
+    '8.5s3': 'encoding',
   };
-  return q.year === 2027 ? 'updates' : specific[q.id] || specific[q.uid] || unit[q.uid].refs[0];
+  return specific[q.id] || (q.year === 2027 ? 'updates' : specific[q.uid] || unit[q.uid].refs[0]);
 }
 function feedback(q, ans, v) {
   const l = unit[q.uid],
     ok = q.key === ans,
     blank = ans == null;
   const reference = sourceFor(q);
-  const explanation =
-    q.kind === 'case'
-      ? esc(q.why)
-      : `${esc(q.options[q.key])} fits this prompt. ${!ok && !blank ? `For ${esc(q.options[ans])}, ask “${esc(l.cards[ans][1])}” ` : ''}${esc(l.tip)}`;
-  return `<div class="feedback ${ok ? 'good' : 'bad'}"><strong>${ok ? 'Correct' : blank ? 'Unanswered' : 'Review this'} · ${esc(q.options[q.key])}</strong><p>${explanation}</p>
+  const contrasts =
+    q.kind === 'recall' ? l.cards.map((card) => card[2]) : q.alternatives ? [q.why, ...q.alternatives] : null;
+  const other = (i) => `<p><b>${esc(q.options[i])}</b> · ${esc(contrasts[i])}</p>`;
+  const choice = !blank && !ok && contrasts ? `<div class="smallprint">Your choice</div>${other(ans)}` : '';
+  const alternatives = contrasts
+    ? q.options.map((_, i) => (i === q.key || i === ans ? '' : other(i))).join('')
+    : '';
+  return `<div class="feedback ${ok ? 'good' : 'bad'}"><strong>${ok ? 'Correct' : 'Correct answer'} · ${esc(q.options[q.key])}</strong><p>${esc(q.why)}</p>
+ ${choice}${alternatives ? `<details class="compare"><summary>Compare the other choices</summary>${alternatives}</details>` : ''}
  <div class="row">${linkStudy(l.id)}${src(reference, sources[reference][0])}</div><details><summary>Reading and sources</summary>${studyLinks(l, v)}</details></div>`;
 }
 function session() {
@@ -823,14 +988,36 @@ function submit() {
   persist();
   render();
 }
-function focusPlan(ids) {
+function relatedItems(ids, v) {
+  const weak = new Set(ids.map((id) => questions[id].uid));
+  return available(v).filter(
+    (q) => weak.has(q.uid) && !p.stats[q.id] && q.kind === 'case' && !ids.includes(q.id),
+  );
+}
+function relatedLink(ids, v, key = 'review') {
+  const n = Math.min(10, relatedItems(ids, v).length);
+  return n
+    ? act(
+        'related:' + key,
+        'New scenario' + (n === 1 ? '' : 's') + ' on these topics (' + n + ')',
+        'btn soft small',
+      )
+    : '';
+}
+function freshLink() {
+  const n = Math.min(10, bank().filter((q) => !p.stats[q.id]).length);
+  return n
+    ? act('fresh', 'Try ' + n + ' unattempted', 'btn soft')
+    : go('mock', 'Practice under time pressure', 'btn soft');
+}
+function focusPlan(ids, v = ed()) {
   const count = {};
   for (const id of ids) {
     const uid = questions[id].uid;
     count[uid] = (count[uid] || 0) + 1;
   }
   const sorted = Object.keys(count).sort(
-    (a, b) => count[b] - count[a] || weights[ed()][unit[b].d - 1] - weights[ed()][unit[a].d - 1],
+    (a, b) => count[b] - count[a] || weights[v][unit[b].d - 1] - weights[v][unit[a].d - 1],
   );
   return sorted
     .map((uid) => {
@@ -848,20 +1035,32 @@ function results(n = 0) {
   if (!r) return review();
   const out = score(r),
     bad = out.wrong,
-    blank = r.ids.length - r.answers.length;
+    blank = out.unanswered.length,
+    flagged = r.marked.length,
+    newCases = bad.length ? relatedLink(bad, r.version, n) : '',
+    next = bad.length
+      ? newCases
+        ? 'Read the decision cue for each missed topic. Try a new scenario, then retry the original question.'
+        : 'Read the decision cue for each missed topic. Explain what would change your answer, then retry the question.'
+      : blank
+        ? 'Unanswered questions scored zero on this exam. They did not change your topic accuracy. Try them without the clock to separate pacing from knowledge gaps.'
+        : flagged
+          ? 'You answered every question correctly. Revisit the ones you flagged and explain why you chose each answer.'
+          : 'You answered every question correctly. Use a different set to check that you can apply the same ideas in a new situation.';
   return (
     pageHeading(
       esc(r.label) + ' results',
       showDay(r.end, true) + ' · ' + r.version + ' outline' + (r.expired ? ' · Time expired' : ''),
       go('review', 'All sessions ' + icon('right', 16), 'btn soft'),
     ) +
-    `<div class="layout"><div class="stack"><div class="panel"><div class="row ringrow"><div class="ring" style="--p:${out.percent}%"><b>${out.percent}%</b></div><div><h2>${out.correct} of ${r.ids.length} correct</h2><p>${bad.length} missed · ${blank} unanswered · ${r.marked.length} flagged</p></div></div><p class="smallprint">Raw practice accuracy. A small sample cannot establish exam readiness.</p>
- <div class="row gap">${bad.length ? act('errors:' + n, 'Retry missed (' + bad.length + ') ' + icon('arrow', 15)) : go('practice', 'Try another quiz')}${act('redo:' + n, 'Repeat set', 'btn soft')}</div></div>
- <div class="panel"><h2>What to study next</h2><p>${bad.length ? 'Start with the topics you missed most. Read the decision cue and explain it before retrying.' : 'All answers correct. Try questions you haven’t seen to check whether you can apply the ideas elsewhere.'}</p>${bad.length ? focusPlan(bad) : act('fresh', 'Try 10 unattempted', 'btn soft')}</div></div>
+    `<div class="layout"><div class="stack"><div class="panel"><div class="row ringrow"><div class="ring" style="--p:${out.percent}%"><b>${out.percent}%</b></div><div><h2>${out.correct} of ${r.ids.length} correct</h2><p>${bad.length} incorrect · ${blank} unanswered · ${flagged} flagged</p></div></div><p class="smallprint">Raw practice accuracy. A small sample cannot establish exam readiness.</p>
+ <div class="row gap">${bad.length ? act('errors:' + n, 'Retry missed (' + bad.length + ')') : ''}${blank ? act('blanks:' + n, 'Practice unanswered (' + blank + ')', bad.length ? 'btn soft' : 'btn') : ''}${flagged ? act('flagged:' + n, 'Practice flagged (' + flagged + ')', 'btn soft') : ''}${act('redo:' + n, r.until ? 'Repeat timed' : 'Repeat set', 'btn soft')}</div>
+ <div class="row gap">${act('jumpanswers', 'Review answers ' + icon('down', 16), 'textlink')}</div></div>
+ <div class="panel"><h2>What to study next</h2><p>${next}</p>${bad.length ? newCases + focusPlan(bad, r.version) : blank ? '' : freshLink()}</div></div>
  <aside class="panel"><h2>By domain</h2>${Object.entries(out.byDomain)
    .map(
      ([d, s]) =>
-       `<div class="resultpart">${go('learn/' + d, titleFor(d), 'plain')}<div class="row nowrap">${bar(s.c, s.n)}<b>${s.c}/${s.n}</b></div></div>`,
+       `<div class="resultpart">${go('learn/' + d, titleFor(d, r.version), 'plain')}<div class="row nowrap">${bar(s.c, s.n)}<b>${s.c}/${s.n}</b></div></div>`,
    )
    .join('')}</aside></div>
  <div class="panel gap">${rowTitle(
@@ -869,11 +1068,12 @@ function results(n = 0) {
    `<select id="answers" class="compact" aria-label="Filter answers">${options(
      [
        ['all', 'All answers'],
-       ['miss', 'Missed'],
+       ['miss', 'Incorrect'],
+       ['blank', 'Unanswered'],
        ['flag', 'Flagged'],
        ['correct', 'Correct'],
      ],
-     bad.length ? 'miss' : 'all',
+     bad.length ? 'miss' : blank ? 'blank' : 'all',
    )}</select>`,
  )}<div id="answerlist"></div></div>`
   );
@@ -889,7 +1089,8 @@ function filterAnswers(n) {
           flag = r.marked.includes(id);
         if (
           (mode === 'flag' && !flag) ||
-          (mode === 'miss' && q.key === ans) ||
+          (mode === 'miss' && (ans == null || q.key === ans)) ||
+          (mode === 'blank' && ans != null) ||
           (mode === 'correct' && q.key !== ans)
         )
           return '';
@@ -910,7 +1111,14 @@ function review() {
     ) +
     banner() +
     `<div class="layout"><div class="stack"><div class="panel">${rowTitle('Topics to revisit', tag(wrong.length + ' missed'))}
- ${wrong.length ? `<div class="row gap">${act('retry', 'Retry missed')}${act('deck:missed', 'Review cards', 'btn soft')}</div>${focusPlan(wrong.map((q) => q.id))}` : `<p>${status.seen ? 'All attempted questions are currently correct. Keep going with unseen material.' : 'Take the diagnostic to build a plan from your own answers.'}</p>${status.seen ? act('fresh', 'Try 10 unattempted') : act('diagnostic', 'Start diagnostic')}`}</div>
+ ${
+   wrong.length
+     ? `<div class="row gap">${act('retry', 'Retry missed')}${act('deck:missed', 'Review cards', 'btn soft')}${relatedLink(
+         wrong.map((q) => q.id),
+         ed(),
+       )}</div>${focusPlan(wrong.map((q) => q.id))}`
+     : `<p>${status.seen ? 'All attempted questions are currently correct. Keep going with unseen material.' : 'Take the diagnostic to build a plan from your own answers.'}</p>${status.seen ? freshLink() : act('diagnostic', 'Start diagnostic')}`
+ }</div>
  <div class="panel">${rowTitle('Bookmarks', tag(qs.length))}${qs.length ? act('savedquiz', 'Practice bookmarks', 'btn soft small gap') + qs.map((q) => `<div class="row nowrap lessonRow">${bookmark(q)}${go('lesson/' + q.uid, esc(q.stem), 'plain grow')}</div>`).join('') : '<p>Bookmark a card or question to revisit it here.</p>'}</div>
  <div class="panel"><h2>Your notes</h2>${notes.length ? notes.map((l) => `<div class="plan">${linkStudy(l.id)}<p class="note">${esc(p.notes[l.id])}</p></div>`).join('') : '<p>Notes written in a lesson appear here.</p>'}</div></div>
  <aside class="stack"><section class="panel"><h2>Latest accuracy</h2><div class="ringrow row"><div class="ring" style="--p:${pct(status.correct, status.seen)}%"><b>${status.seen ? pct(status.correct, status.seen) + '%' : 'N/A'}</b></div><p>${status.correct} correct across<br>${status.seen} unique attempts</p></div>
@@ -968,7 +1176,7 @@ function searchContent() {
   const contains = (...fields) => fields.join(' ').toLowerCase().includes(t);
   const results = [];
   for (const q of cards
-    .filter((q) => contains(q.term) || (t && contains(q.stem)))
+    .filter((q) => contains(q.term) || (t && contains(q.stem, q.why)))
     .sort(
       (a, b) =>
         Number(b.term.toLowerCase().includes(t)) - Number(a.term.toLowerCase().includes(t)) ||
@@ -1051,6 +1259,7 @@ function render(scroll = true) {
     tick();
     renderingTimer = setInterval(tick, 1000);
   }
+  if (page === 'cards' && arg === 'study' && deck) document.title = 'Flashcards | CISSP Study Hub';
   if (scroll) {
     window.scrollTo(0, 0);
     $('content').focus({ preventScroll: true });
@@ -1119,7 +1328,7 @@ function action(a, node) {
     case 'clear':
     case 'import':
       p = type === 'clear' ? newProgress() : imported;
-      deck = null;
+      deck = restoreDeck(p.deck);
       persist();
       modal.close();
       navigate('home');
@@ -1144,30 +1353,41 @@ function action(a, node) {
       createDeck(key);
       break;
     case 'flip':
-      if (deck) {
+      if (deck && deck.i < deck.list.length) {
         deck.flipped = !deck.flipped;
+        persist();
         render(false);
       }
       break;
     case 'skipcard':
+      deck.skipped.push(deck.list[deck.i]);
       deck.i++;
       deck.flipped = false;
+      persist();
       render(false);
       break;
     case 'rate': {
       if (!deck?.flipped) return;
       const q = deck.list[deck.i];
       rateCard(p, q.id, key === 'good');
-      persist();
       if (key === 'good') deck.known++;
       else deck.again.push(q);
       deck.i++;
       deck.flipped = false;
+      persist();
       render(false);
       break;
     }
     case 'again':
-      deck = { ...deck, i: 0, list: shuffle(deck.again), again: [], known: 0, flipped: false };
+      deck = {
+        i: 0,
+        list: shuffle([...deck.again, ...deck.skipped]),
+        again: [],
+        skipped: [],
+        known: 0,
+        flipped: false,
+      };
+      persist();
       render();
       break;
     case 'flag':
@@ -1178,16 +1398,20 @@ function action(a, node) {
       toast(p.flags[key] ? 'Bookmark saved' : 'Bookmark removed');
       break;
     case 'quick':
-      startRun('Mixed quiz', varied(bank(), 10));
+      startRun('Mixed quiz', mixedQuiz(ed(), p.stats));
       break;
     case 'scenarios':
       startRun(
         'Scenario practice',
-        balanced(
+        newFirst(
           bank().filter((q) => q.kind === 'case'),
           10,
+          p.stats,
         ),
       );
+      break;
+    case 'decisions':
+      startRun('Compare close answers', shuffle(bank().filter((q) => q.alternatives)));
       break;
     case 'diagnostic':
       planDiagnostic();
@@ -1202,7 +1426,7 @@ function action(a, node) {
       startRun('2027 transition', shuffle(pool.filter((q) => q.year === 2027)), 0, 2027);
       break;
     case 'shortmock':
-      startRun('Domain ' + key + ' exam', balanced(inDomain(bank(), key), 20), 24);
+      startRun('Domain ' + key + ' exam', newFirst(inDomain(bank(), key), 20, p.stats), 24);
       break;
     case 'retry':
       startRun('Missed questions', shuffle(missed()));
@@ -1232,7 +1456,7 @@ function action(a, node) {
     }
     case 'startmock': {
       const { label, n, minutes, form } = formatInfo();
-      startRun(label, mockQuestions(ed(), n, form), minutes);
+      startRun(label, mockQuestions(ed(), n, form, p.stats), minutes);
       break;
     }
     case 'option':
@@ -1273,15 +1497,30 @@ function action(a, node) {
       }
       finalize();
       break;
+    case 'jumpanswers':
+      $('answers').focus({ preventScroll: true });
+      $('answers').scrollIntoView({ block: 'center' });
+      break;
+    case 'related': {
+      const past = key === 'review' ? null : p.runs[Number(key)];
+      const ids = past ? score(past).wrong : missed().map((q) => q.id);
+      const version = past ? past.version : ed();
+      startRun('New scenarios on missed topics', balanced(relatedItems(ids, version), 10), 0, version);
+      break;
+    }
     case 'errors':
+    case 'flagged':
+    case 'blanks':
     case 'redo': {
       const old = p.runs[Number(key)];
-      startRun(
-        type === 'errors' ? 'Retry missed' : 'Repeat set',
-        shuffle((type === 'errors' ? score(old).wrong : old.ids).map((id) => questions[id])),
-        0,
-        old.version,
-      );
+      const [label, ids] = {
+        errors: ['Retry missed', score(old).wrong],
+        blanks: ['Unanswered practice', score(old).unanswered],
+        flagged: ['Flagged practice', old.marked],
+        redo: [old.until ? old.label : 'Repeat set', old.ids],
+      }[type];
+      const minutes = type === 'redo' && old.until ? (old.until - old.start) / 60000 : 0;
+      startRun(label, shuffle(ids.map((id) => questions[id])), minutes, old.version);
       break;
     }
   }
@@ -1293,6 +1532,11 @@ document.addEventListener('click', (e) => {
     return;
   }
   const anchor = e.target.closest('a[href^="#"]');
+  if (anchor?.hash === '#content') {
+    e.preventDefault();
+    $('content').focus();
+    return;
+  }
   if (anchor && modal.open) {
     modal.close();
     if (anchor.hash === location.hash) render();
@@ -1316,6 +1560,7 @@ document.addEventListener('keydown', (e) => {
   }
   if (
     route()[0] === 'cards' &&
+    route()[1] === 'study' &&
     deck &&
     deck.i < deck.list.length &&
     !e.target.closest('button,a') &&
@@ -1332,6 +1577,7 @@ window.addEventListener('storage', (e) => {
       const change = JSON.parse(e.newValue);
       if (change.version === 1) {
         p = change;
+        deck = restoreDeck(p.deck);
         render(false);
       }
     } catch {}

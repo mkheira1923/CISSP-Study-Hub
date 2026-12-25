@@ -1,4 +1,5 @@
-// [Prompt, key, three distractors, rationale, optional emphasis year]. The client randomizes presentation.
+// Cards contain a term, prompt and explanation. Preserve order to retain saved IDs.
+// Cases contain prompt, key, three alternatives, rationale and optionally a year or three alternative explanations.
 const lessons = [
   {
     id: '1.1',
@@ -11,15 +12,22 @@ const lessons = [
       [
         'Public interest',
         "Which ethical priority takes precedence if a client's instruction would expose the community to serious harm?",
+        'The first duty is to protect people and public confidence. A client’s request cannot override a serious danger to others.',
       ],
-      ['Professional integrity', 'Which duty rules out signing a knowingly misleading audit opinion?'],
+      [
+        'Professional integrity',
+        'Which duty rules out signing a knowingly misleading audit opinion?',
+        'An approval signed in your name represents your professional judgment. Record unresolved facts even when a sponsor prefers a cleaner report.',
+      ],
       [
         'Competence',
         'Which professional obligation calls for qualified help when an assessment exceeds your expertise?',
+        'A rushed opinion outside your expertise could harm the client. Bring in a qualified reviewer and state the limits of your assessment.',
       ],
       [
         'Conflict of interest',
         'What exists when you must judge a supplier in which you hold a financial stake?',
+        'A personal financial interest can affect judgment even if the score looks fair. Disclose it and step away from the decision.',
       ],
     ],
     cases: [
@@ -47,22 +55,29 @@ const lessons = [
     id: '1.2',
     title: 'What exactly needs protection?',
     ch: '1',
-    refs: ['data', 'control', 'd1'],
+    refs: ['data', 'control', 'd1', 'intro'],
     body: 'Confidentiality limits who sees information. Integrity protects its correctness and completeness. Availability keeps it usable when needed. A single event can affect all three. Identify the harm in the question before selecting a control.',
     tip: 'A payroll file sent to the wrong person has a different failure from a file with the wrong pay rates.',
     cards: [
       [
         'Confidentiality',
         'Which property is lost when someone reads a restricted record without permission?',
+        'Privacy screens and access restrictions help prevent disclosure. A leak can occur even when all records remain accurate.',
       ],
-      ['Integrity', 'Which property is lost when an unauthorized edit changes a payment amount?'],
+      [
+        'Integrity',
+        'Which property is lost when an unauthorized edit changes a payment amount?',
+        'Compare approved values to what was recorded. A conversion error can corrupt data without any malicious action.',
+      ],
       [
         'Availability',
         'Which property is harmed when approved staff cannot reach an otherwise accurate record?',
+        'A system can retain every record yet fail its users when they cannot retrieve it in time.',
       ],
       [
         'Accountability',
         'Which property lets an investigator trace an action back to the person responsible?',
+        'Individual identities and protected audit records tie an action to an actor. A shared account leaves that link uncertain.',
       ],
     ],
     cases: [
@@ -98,19 +113,29 @@ const lessons = [
     id: '1.3',
     title: 'Governance and decision rights',
     ch: '1',
-    refs: ['csf', 'rmf', 'd1'],
+    refs: ['csf', 'rmf', 'd1', 'enterprise'],
     body: 'Governance sets direction, assigns authority and checks results against mission and risk appetite. Management delivers the program. Business owners weigh impact and accept residual risk within delegated limits. Security staff explain exposure and alternatives.',
     tip: 'Ask who owns the consequence and who has authority to accept it. An assessor can recommend a decision without owning it.',
     cards: [
-      ['Governance', 'What sets enterprise direction, oversight and accountability for security?'],
+      [
+        'Governance',
+        'What sets enterprise direction, oversight and accountability for security?',
+        'A board approves priorities and checks outcomes against them. Operating a control is a management task.',
+      ],
       [
         'Risk owner',
         'Who is accountable for a particular risk and its treatment decision within delegated authority?',
+        'The accountable decision maker has explicit limits. Escalate an exposure above that authority even when a technical expert recommends acceptance.',
       ],
-      ['Due care', 'Which obligation concerns taking reasonable protective action under the circumstances?'],
+      [
+        'Due care',
+        'Which obligation concerns taking reasonable protective action under the circumstances?',
+        'Installing a reasonable safeguard is evidence of care. Its adequacy depends on what a prudent organization would do in the circumstances.',
+      ],
       [
         'Due diligence',
         'Which practice investigates risks and checks over time that safeguards remain appropriate?',
+        'Investigating a supplier before signing and periodically rechecking its controls show ongoing scrutiny.',
       ],
     ],
     cases: [
@@ -138,6 +163,19 @@ const lessons = [
         'Respond',
         'Govern establishes and monitors direction and accountability. Identify provides risk understanding, while Protect and Respond address implementation and incidents.',
       ],
+      [
+        'A product launch exceeds the product owner’s risk limit. Security estimates the exposure, counsel confirms no mandatory rule is breached and an insurer offers partial cover. What should happen before release?',
+        'Present the remaining exposure to the authorized risk decision maker',
+        'Obtain security’s written recommendation and release within the project schedule',
+        'Ask internal audit to accept the exposure independently of the product team',
+        'Purchase the proposed coverage and record the original risk as closed',
+        'The decision exceeds delegated authority. Present the options, remaining exposure and business consequences to someone empowered to decide.',
+        [
+          'A recommendation documents technical judgment. It does not extend the owner’s approval limit.',
+          'Audit independence supports assurance. Asking the auditor to own the risk would undermine that role.',
+          'The policy addresses only part of the impact. Operational obligations and uncovered losses remain.',
+        ],
+      ],
     ],
     example:
       'A board sets the maximum acceptable disruption to a customer service. Management funds recovery capabilities and security measures performance. Reporting a widening gap against that limit supports governance. In NIST CSF 2.0, Govern sits alongside Identify, Protect, Detect, Respond and Recover.',
@@ -146,22 +184,29 @@ const lessons = [
     id: '1.4',
     title: 'Obligations, privacy and jurisdiction',
     ch: '4',
-    refs: ['privacy', 'pii', 'd1'],
+    refs: ['privacy', 'pii', 'd1', 'privacybasics'],
     body: 'Map what information is handled, where people and systems are located, and which contracts, laws and sector duties apply. Bring legal and privacy specialists in before committing to a new use. Document purpose, permitted handling and data flows.',
     tip: "A vendor's certification alone cannot establish legal authority for a new use or transfer.",
     cards: [
       [
         'Data minimization',
         'Which principle limits collection to information necessary for a stated purpose?',
+        'Ask whether less detail still achieves the goal. Counts by region may eliminate any need for individual addresses.',
       ],
       [
         'Purpose limitation',
         'Which principle constrains reuse of collected information for an unrelated objective?',
+        'Permission to use a phone number for delivery leaves a separate question about using it for marketing.',
       ],
-      ['Jurisdiction', 'What determines which legal authority can apply to a processing activity?'],
+      [
+        'Jurisdiction',
+        'What determines which legal authority can apply to a processing activity?',
+        'Consider the people, business activities and applicable legal authority. Server location is only one part of that analysis.',
+      ],
       [
         'Privacy impact assessment',
         'What structured review examines how a proposed process could affect individuals and their information?',
+        'Map how the proposed use could affect people, evaluate safeguards and document decisions while the design can still change.',
       ],
     ],
     cases: [
@@ -196,16 +241,23 @@ const lessons = [
       [
         'Administrative inquiry',
         "What kind of investigation primarily examines a breach of an employer's internal policy?",
+        'When the issue is compliance with an employer’s internal policy, an authorized internal process can determine corrective action.',
       ],
       [
         'Civil proceeding',
         'Which process typically resolves a dispute over damages between private parties?',
+        'One party may seek damages or another remedy from another party. Evidence and preservation duties depend on the proceeding.',
       ],
       [
         'Criminal investigation',
         'Which inquiry gathers evidence of a possible offense for public prosecution?',
+        'A possible offense can involve public authorities and prosecutors. Verify the mandate before expanding an internal inquiry.',
       ],
-      ['Regulatory inquiry', 'Which review evaluates compliance on behalf of a supervisory authority?'],
+      [
+        'Regulatory inquiry',
+        'Which review evaluates compliance on behalf of a supervisory authority?',
+        'A supervisory body examines compliance with rules it oversees. The same event can also trigger an internal investigation.',
+      ],
     ],
     cases: [
       [
@@ -228,14 +280,30 @@ const lessons = [
     body: 'Start with a business requirement. Policy states intent and authority. A standard sets mandatory, measurable expectations. A procedure makes a task repeatable. A guideline offers recommended choices. A baseline gives a minimum starting configuration.',
     tip: 'Read the verb. A required outcome, an exact threshold and a sequence of actions belong in different documents.',
     cards: [
-      ['Policy', 'Which high-level document expresses management intent and assigns responsibility?'],
-      ['Standard', 'Which document defines a mandatory measurable requirement across systems?'],
-      ['Procedure', 'Which document describes ordered steps that an operator follows?'],
-      ['Guideline', 'Which document offers a preferred approach while allowing other compliant methods?'],
+      [
+        'Policy',
+        'Which high-level document expresses management intent and assigns responsibility?',
+        'Executive leadership can require that all access have a justified business purpose. That direction anchors more detailed requirements.',
+      ],
+      [
+        'Standard',
+        'Which document defines a mandatory measurable requirement across systems?',
+        'A mandatory maximum idle time gives every team a measurable threshold to meet.',
+      ],
+      [
+        'Procedure',
+        'Which document describes ordered steps that an operator follows?',
+        'Steps for disabling an account and capturing completion evidence make the task repeatable.',
+      ],
+      [
+        'Guideline',
+        'Which document offers a preferred approach while allowing other compliant methods?',
+        'A recommended maintenance window leaves room for a different compliant choice when circumstances require it.',
+      ],
     ],
     cases: [
       [
-        'Management requires secure access. Teams disagree on the minimum session timeout rule. Where should the mandatory limit be recorded?',
+        'Management requires secure access. Teams disagree on the maximum permitted idle time before a session must lock. Where should the mandatory limit be recorded?',
         'An access control standard',
         'A recommended configuration guide',
         'A help desk procedure',
@@ -258,25 +326,29 @@ const lessons = [
     id: '1.7',
     title: 'Business impact and recovery targets',
     ch: '3, 18',
-    refs: ['bc', 'd7', 'd1'],
+    refs: ['bc', 'd7', 'd1', 'rto', 'rpo'],
     body: 'A business impact analysis (BIA) traces how downtime affects critical processes over time. Identify dependencies and minimum service levels. Set time and data-loss targets with process owners before buying recovery capacity.',
     tip: 'Work backward from the business deadline. If service must resume in six hours and reconciliation takes two, allow at most four for IT recovery.',
     cards: [
       [
         'Recovery time objective (RTO)',
         'What target specifies how quickly a disrupted service should be restored?',
+        'Measure elapsed time from disruption to the required restoration milestone. A two-hour target starting at noon ends at 2 pm.',
       ],
       [
         'Recovery point objective (RPO)',
         'Which target measures tolerable data loss as a time interval before disruption?',
+        'Work backward from the outage to the latest usable data point. At noon, an 11:40 copy represents a 20-minute gap.',
       ],
       [
         'Maximum tolerable downtime (MTD)',
         'Which limit is the outer time boundary beyond which disruption becomes unacceptable?',
+        'This is the business limit on total disruption. Leave room for catch-up work and a safety margin when setting technical targets.',
       ],
       [
         'Work recovery time (WRT)',
         'What interval covers reconciliation and business catch-up after technical restoration in a recovery budget?',
+        'Once the application is restored, staff may still have to reconcile transactions. Include that time in the outage budget.',
       ],
     ],
     cases: [
@@ -304,6 +376,19 @@ const lessons = [
         'The recovery targets assigned to the prior application',
         'Assess what happens to the business over time. Compare supplier prices only after understanding which capabilities would be adequate.',
       ],
+      [
+        'Order processing can be unavailable for four hours in total. Staff need 45 minutes after IT restoration to reconcile orders. At most 15 minutes of data may be lost. Which tested design meets both limits?',
+        'Restore IT in 3 hours 10 minutes using a copy 12 minutes old at failure',
+        'Restore IT in 3 hours 30 minutes using a copy 5 minutes old at failure',
+        'Restore IT in 2 hours 45 minutes using a copy 20 minutes old at failure',
+        'Restore IT in 3 hours 20 minutes using a copy 15 minutes old at failure',
+        'The maximum IT recovery budget is 3 hours 15 minutes. Adding 45 minutes to 3 hours 10 gives 3 hours 55, and 12 minutes of lost data is within the limit.',
+        [
+          'The copy is recent enough. Adding reconciliation brings total interruption to 4 hours 15 minutes.',
+          'Processing resumes within the permitted window, but the data gap exceeds the limit by five minutes.',
+          'The data copy meets the exact limit. The total interruption of 4 hours 5 minutes is too long.',
+        ],
+      ],
     ],
     example:
       'An outage starts at 14:00. A recovered copy includes transactions through 13:40 and service resumes at 15:30. The observed loss window is 20 minutes and recovery took 90 minutes. Compare each observation with its own target.',
@@ -316,18 +401,25 @@ const lessons = [
     body: 'Coordinate HR, facilities, asset custodians and IT across hiring, transfer and separation. Define duties, confidentiality and sponsor obligations. Match screening to the role and applicable requirements. Confirm that departing staff lose physical and digital access.',
     tip: 'A mover is both a leaver from one role and a joiner to another. Check for toxic combinations before granting new rights.',
     cards: [
-      ['Screening', 'What role-appropriate check occurs before granting sensitive duties to a candidate?'],
+      [
+        'Screening',
+        'What role-appropriate check occurs before granting sensitive duties to a candidate?',
+        'Assess suitability in proportion to the duties and applicable requirements before assigning sensitive responsibilities.',
+      ],
       [
         'Nondisclosure agreement',
         'What signed commitment clarifies how a worker must protect confidential information?',
+        'A confidentiality agreement records handling obligations. Technical access controls are still needed to enforce restrictions.',
       ],
       [
         'Offboarding',
         'What coordinated process includes revoking access and recovering devices when work ends?',
+        'Coordinate people, facilities and IT so badges, accounts, sessions and equipment are all accounted for at departure.',
       ],
       [
         'Contractor sponsor',
         'Who confirms that a temporary external worker still has a business reason for access?',
+        'A named internal contact can verify ongoing need and approve an extension before a temporary grant expires.',
       ],
     ],
     cases: [
@@ -347,14 +439,30 @@ const lessons = [
     id: '1.9',
     title: 'Risk, loss and treatment',
     ch: '2',
-    refs: ['risk', 'd1'],
+    refs: ['risk', 'd1', 'enterprise'],
     body: "Estimate an event's impact and likelihood. For a simple annual loss model, multiply asset value by exposure fraction to get single loss expectancy (SLE). Multiply SLE by annualized rate of occurrence (ARO) to get annualized loss expectancy (ALE). Compare control costs with the reduction in expected loss and mandatory obligations.",
     tip: 'Avoid by ending the activity, mitigate by reducing exposure, transfer a defined financial consequence, or knowingly accept the remainder. Insurance leaves operational risk.',
     cards: [
-      ['Inherent risk', 'What exposure exists before considering the effect of controls?'],
-      ['Residual risk', 'What exposure remains after safeguards are applied?'],
-      ['Risk appetite', 'What broad amount and type of risk is an organization willing to pursue or retain?'],
-      ['Risk tolerance', 'What specific acceptable boundary for a given objective guides escalation?'],
+      [
+        'Inherent risk',
+        'What exposure exists before considering the effect of controls?',
+        'Estimate the potential exposure of the activity before crediting any safeguards. This gives a baseline for evaluating controls.',
+      ],
+      [
+        'Residual risk',
+        'What exposure remains after safeguards are applied?',
+        'Controls rarely eliminate every consequence. Document what remains and route that risk to the appropriate decision maker.',
+      ],
+      [
+        'Risk appetite',
+        'What broad amount and type of risk is an organization willing to pursue or retain?',
+        'This sets broad direction about how much uncertainty an organization will accept in pursuing its goals.',
+      ],
+      [
+        'Risk tolerance',
+        'What specific acceptable boundary for a given objective guides escalation?',
+        'Translate broad appetite into a boundary for a particular objective, such as the maximum acceptable interruption for one service.',
+      ],
     ],
     cases: [
       [
@@ -390,19 +498,29 @@ const lessons = [
     title: 'Model threats before building',
     ch: '1',
     refs: ['threat', 'eng', 'd1'],
-    body: 'Describe the system, its valuable assets, actors and information flows. Mark transitions in trust. Ask what can go wrong, prioritize by impact, assign mitigations and verify the design. STRIDE groups threats including spoofing, tampering, repudiation, disclosure, denial of service and elevation of privilege.',
+    body: 'Describe the system, its valuable assets, actors and information flows. Mark transitions in trust. Ask what can go wrong, prioritize by likelihood and impact, assign mitigations and verify the design. STRIDE groups threats including spoofing, tampering, repudiation, disclosure, denial of service and elevation of privilege.',
     tip: 'A category helps name a threat. Risk assessment helps decide which scenario deserves work first.',
     cards: [
       [
         'Data flow diagram',
         'Which representation shows processes, external entities, stores and the movement of information?',
+        'Follow an item of information from its external source through processes and stores. Draw its movement with arrows.',
       ],
-      ['Trust boundary', 'What marks a transition between different security assumptions?'],
+      [
+        'Trust boundary',
+        'What marks a transition between different security assumptions?',
+        'Mark the point where assumptions about identity, control or data quality change. Recheck the input at that crossing.',
+      ],
       [
         'Repudiation',
         'Which STRIDE category fits a party falsely denying a transaction that cannot be attributed?',
+        'A party disputes an action and the available records cannot settle who authorized it. Reliable attribution addresses that gap.',
       ],
-      ['Tampering', 'Which STRIDE category covers unauthorized modification of information?'],
+      [
+        'Tampering',
+        'Which STRIDE category covers unauthorized modification of information?',
+        'An unauthorized change to a stored value or message threatens integrity, even if the contents remain private.',
+      ],
     ],
     cases: [
       [
@@ -429,22 +547,29 @@ const lessons = [
     id: '1.11',
     title: 'Supply chain decisions',
     ch: '1',
-    refs: ['supply', 'ssdf', 'd1'],
+    refs: ['supply', 'ssdf', 'd1', 'slsa', 'depgraph'],
     body: 'Rank suppliers by operational dependency, data access and exposure. Set minimum security, incident notice, subcontractor and exit requirements before contracting. Assess evidence and monitor material changes through retirement.',
     tip: 'A component inventory improves visibility. It cannot guarantee support, provenance or secure operation.',
     cards: [
       [
         'Software bill of materials (SBOM)',
         'Which inventory identifies the software components included in a product?',
+        'An inventory tied to a particular release helps determine which products contain a component. Verify its scope and completeness.',
       ],
-      ['Provenance', 'What evidence describes where an artifact came from and how it was produced?'],
+      [
+        'Provenance',
+        'What evidence describes where an artifact came from and how it was produced?',
+        'Build records can connect an artifact with its source, builder and process. A component list answers a separate question about contents.',
+      ],
       [
         'Service-level agreement (SLA)',
         'Which agreement records measurable service commitments such as availability or response time?',
+        'Measurable service targets let a customer compare delivered performance against a contractual commitment.',
       ],
       [
         'Concentration risk',
         'What exposure arises when several critical providers rely on the same underlying service?',
+        'Two providers can rely on the same subprocessor, carrier or facility. A single disruption could then affect both contracts.',
       ],
     ],
     cases: [
@@ -476,10 +601,26 @@ const lessons = [
     body: 'Use awareness to draw attention, role-specific training to build skill and education to build deeper understanding. Set a behavioral baseline, engage managers and compare results over time. Refresh examples as work and tools change.',
     tip: 'Attendance measures reach. A comparable, repeated exercise can measure whether people apply what they learned.',
     cards: [
-      ['Awareness', 'Which effort keeps a security issue visible to a broad workforce?'],
-      ['Training', 'Which approach teaches a role how to perform a particular task?'],
-      ['Education', "What develops deeper understanding for unfamiliar problems beyond today's procedure?"],
-      ['Behavioral measure', 'What kind of measure tracks whether people apply a lesson during actual work?'],
+      [
+        'Awareness',
+        'Which effort keeps a security issue visible to a broad workforce?',
+        'A short reminder keeps a risk visible to a broad audience. Success begins with noticing the issue.',
+      ],
+      [
+        'Training',
+        'Which approach teaches a role how to perform a particular task?',
+        'Guided practice helps someone perform a specific job task, such as triaging a report correctly.',
+      ],
+      [
+        'Education',
+        "What develops deeper understanding for unfamiliar problems beyond today's procedure?",
+        'Understanding principles helps a learner reason about a situation that was never covered by a procedure.',
+      ],
+      [
+        'Behavioral measure',
+        'What kind of measure tracks whether people apply a lesson during actual work?',
+        'Observe what people actually do under comparable conditions. Attendance shows who received the material.',
+      ],
     ],
     cases: [
       [
@@ -501,20 +642,36 @@ const lessons = [
       ],
     ],
     example:
-      'Before a reporting course, 15 of 100 employees recognized a suspicious message. Afterward, 42 of 100 reported a comparable message. This provides evidence about behavior. Check exercise difficulty, audience and reporting friction before attributing the whole change to training.',
+      'Before a reporting course, 15 of 100 employees reported a suspicious message. Afterward, 42 of 100 reported a comparable message. This provides evidence about behavior. Check exercise difficulty, audience and reporting friction before attributing the whole change to training.',
   },
   {
     id: '2.1',
     title: 'Classify by impact',
     ch: '5',
-    refs: ['data', 'd2'],
+    refs: ['data', 'd2', 'mapping'],
     body: "Inventory the information and the systems it depends on. Evaluate consequences of disclosure, change and disruption separately. Assign a business owner, classify under the organization's scheme, label copies and review when use changes.",
     tip: 'A public dataset can require high integrity. Read access and permission to publish changes are separate decisions.',
     cards: [
-      ['Classification', 'What decision assigns sensitivity based on expected harm?'],
-      ['Labeling', 'What marks a record so that users and systems can apply its handling requirements?'],
-      ['Criticality', 'What describes how essential an asset is to a business function?'],
-      ['Aggregation risk', 'What arises when apparently harmless records together reveal sensitive facts?'],
+      [
+        'Classification',
+        'What decision assigns sensitivity based on expected harm?',
+        'Estimate the consequences of disclosure, corruption and disruption to decide which handling rules apply.',
+      ],
+      [
+        'Labeling',
+        'What marks a record so that users and systems can apply its handling requirements?',
+        'A visible marking or metadata tag communicates the decision to people and systems that must enforce it.',
+      ],
+      [
+        'Criticality',
+        'What describes how essential an asset is to a business function?',
+        'A public emergency timetable can still be essential to a service. Criticality asks what happens if the asset is unavailable.',
+      ],
+      [
+        'Aggregation risk',
+        'What arises when apparently harmless records together reveal sensitive facts?',
+        'Combining datasets can expose details absent from either source alone. Assess the resulting view before sharing it.',
+      ],
     ],
     cases: [
       [
@@ -549,14 +706,30 @@ const lessons = [
     id: '2.2',
     title: 'Owners, custodians and handlers',
     ch: '5',
-    refs: ['pii', 'd2'],
+    refs: ['pii', 'd2', 'privacyroles'],
     body: 'The business owner decides classification and permitted use. Custodians implement safeguards. A controller determines purposes and means of personal data processing, while a processor acts on documented instructions. Real responsibilities depend on the relationship.',
     tip: 'For paper and digital records, specify approved recipients, transport, storage, acknowledgement and destruction.',
     cards: [
-      ['Data owner', 'Who approves classification and business access requirements for a dataset?'],
-      ['Data custodian', "Who operates backups and permissions according to the owner's requirements?"],
-      ['Data controller', 'Who determines the purposes and means of processing personal data?'],
-      ['Data processor', 'Who processes personal data on behalf of a controller under its instructions?'],
+      [
+        'Data owner',
+        'Who approves classification and business access requirements for a dataset?',
+        'The business role decides what the data means, how sensitive it is and which uses are justified.',
+      ],
+      [
+        'Data custodian',
+        "Who operates backups and permissions according to the owner's requirements?",
+        'An administrator may configure permissions or backups under approved instructions without authority to change the classification.',
+      ],
+      [
+        'Data controller',
+        'Who determines the purposes and means of processing personal data?',
+        'In the EU GDPR model, deciding why and how personal data is processed establishes this role for a particular activity.',
+      ],
+      [
+        'Data processor',
+        'Who processes personal data on behalf of a controller under its instructions?',
+        'A provider carrying out a client’s documented processing instructions acts on the client’s behalf for that activity.',
+      ],
     ],
     cases: [
       [
@@ -583,6 +756,19 @@ const lessons = [
         'Regulatory authority',
         "The question assigns the decisions about purpose to the client. Under the processing arrangement the vendor carries out the client's instructions.",
       ],
+      [
+        'A firm specifies why customer data is used and how eligibility is determined. Its mailing provider follows those instructions but chooses its own server brand and backup schedule. Under the EU GDPR role model, how should the provider ordinarily be classified for this mailing?',
+        'A processor carrying out the firm’s instructions',
+        'A joint controller because it chooses infrastructure',
+        'An independent controller because it stores addresses',
+        'A data subject because it receives personal information',
+        'The firm determines the purpose and essential means. The provider can have implementation discretion while processing on the firm’s behalf.',
+        [
+          'Joint control requires a shared decision on purposes and means. The operational details given do not establish that.',
+          'Possession of a copy alone does not establish an independent processing purpose.',
+          'The data subjects here are the people whose addresses are processed.',
+        ],
+      ],
     ],
     example:
       'A research director defines who can read interview notes. An administrator enforces the access list. An outside transcription service processes recordings under contract. Start with the decision being requested before choosing a role.',
@@ -595,15 +781,25 @@ const lessons = [
     body: 'Record hardware, software, services and information assets before use. Link each item to an accountable owner, location, support window and approved configuration. Reconcile discovery results to records and investigate discrepancies.',
     tip: 'A list of purchases misses cloud resources and unmanaged installations. Compare what exists with what is authorized.',
     cards: [
-      ['Asset inventory', 'Which register records what exists, its assigned owner and location?'],
-      ['Configuration baseline', 'What approved starting state should be applied before deployment?'],
+      [
+        'Asset inventory',
+        'Which register records what exists, its assigned owner and location?',
+        'A useful register links each resource to its owner and location. Include services created directly in the cloud.',
+      ],
+      [
+        'Configuration baseline',
+        'What approved starting state should be applied before deployment?',
+        'A vetted starting configuration provides a reference for deployment checks and later drift detection.',
+      ],
       [
         'Reconciliation',
         'What process compares discovered assets with authorized records to find discrepancies?',
+        'Compare independent discovery with approved records. Investigate both unknown systems and expected systems that have disappeared.',
       ],
       [
         'Acceptable use policy',
         'What document sets permitted behavior for someone receiving a company device?',
+        'The recipient needs clear rules for using a device. The technical build standard instead guides the team preparing it.',
       ],
     ],
     cases: [
@@ -631,20 +827,30 @@ const lessons = [
     id: '2.4',
     title: 'Follow data from collection to disposal',
     ch: '5',
-    refs: ['media', 'pii', 'd2'],
+    refs: ['media', 'pii', 'd2', 'privacybasics'],
     body: 'Trace collection, use, sharing, backups, archives and final disposition. Keep only what has a justified purpose. Choose sanitization for the media type, data sensitivity, intended reuse and validation requirements. Record the result.',
     tip: 'A deleted directory entry does not establish that underlying information is unrecoverable. Check replicas and stored copies.',
     cards: [
-      ['Data remanence', 'What is residual information that persists after attempted removal?'],
+      [
+        'Data remanence',
+        'What is residual information that persists after attempted removal?',
+        'A file can disappear from a directory while information remains on the storage medium. Evaluate what can still be recovered.',
+      ],
       [
         'Clear',
         'Which sanitization category addresses simple recovery through ordinary interfaces while preserving reuse?',
+        'This category addresses ordinary recovery through standard interfaces. Check whether policy requires greater assurance before reuse.',
       ],
       [
         'Purge',
         'Which higher-assurance sanitization category targets advanced recovery while allowing potential reuse?',
+        'This stronger category aims to make recovery infeasible even with advanced laboratory techniques while allowing potential reuse.',
       ],
-      ['Destroy', 'Which sanitization category renders the storage medium unusable for future data storage?'],
+      [
+        'Destroy',
+        'Which sanitization category renders the storage medium unusable for future data storage?',
+        'The process makes recovery infeasible and leaves the medium unusable for storage. A certificate should identify each covered device.',
+      ],
     ],
     cases: [
       [
@@ -679,22 +885,29 @@ const lessons = [
     id: '2.5',
     title: 'Retention, holds and retirement',
     ch: '5',
-    refs: ['control', 'media', 'd2'],
+    refs: ['control', 'media', 'd2', 'privacybasics'],
     body: 'Tie a retention period to a record type, triggering event and approved obligation. A preservation hold suspends routine disposition of covered records. Separately, plan replacement or isolation when equipment reaches the end of support.',
     tip: 'Hardware retirement and records retention have different clocks. Migrate required data before sanitizing retired hardware.',
     cards: [
       [
         'Retention schedule',
         'What defines how long each class of record should be kept and when disposition is due?',
+        'The retention clock needs a trigger, such as contract closure. The creation date may be irrelevant to that schedule.',
       ],
-      ['Legal hold', 'What directed preservation measure suspends usual disposal for covered evidence?'],
+      [
+        'Legal hold',
+        'What directed preservation measure suspends usual disposal for covered evidence?',
+        'Preserve the specified records even when routine deletion is due. Obtain authorization before resuming disposition.',
+      ],
       [
         'End of support',
         'Which milestone means normal vendor assistance or fixes cease under current terms?',
+        'A vendor’s support deadline changes operational risk. Required records may need migration to a supported platform.',
       ],
       [
         'Disposition record',
         'Which evidence documents what was destroyed, when, how and under whose authority?',
+        'Evidence of the action connects the affected records or media to the method, time and approval for disposal.',
       ],
     ],
     cases: [
@@ -714,6 +927,19 @@ const lessons = [
         'Archive the device without testing retrieval',
         'The requirement is continued access to records. Verify readability and integrity on supported storage before decommissioning the device.',
       ],
+      [
+        'A storage platform reaches end of support in 30 days. Some contracts on it are under a legal hold, and normal retention has expired for others. What is the best retirement plan?',
+        'Confirm scope with the hold owner, migrate and verify protected records, then apply authorized disposition',
+        'Move only contracts still within normal retention and rely on routine backups for everything else',
+        'Keep all records on the original platform until every hold ends, with restricted access',
+        'Create a searchable summary of held contracts and dispose of originals when support ends',
+        'Separate evidence preservation, routine retention and technology retirement. Obtain approval for the preservation method and verify integrity and retrieval before retiring the source.',
+        [
+          'The ordinary schedule may have expired for records that must still be preserved. Routine backups may rotate or omit evidence.',
+          'Restricted access can be an interim measure. Leaving unsupported infrastructure in place indefinitely adds exposure without resolving the migration need.',
+          'A summary may omit required evidence and metadata. A support deadline confers no disposal authority.',
+        ],
+      ],
     ],
     example:
       'An agreement sets a seven-year retention period starting when a contract closes. A preservation order arrives in year six. Label the affected records, suspend routine disposition and resume the approved schedule only after authorized release and review.',
@@ -722,25 +948,29 @@ const lessons = [
     id: '2.6',
     title: 'Select controls for each data state',
     ch: '5',
-    refs: ['d2', 'control'],
+    refs: ['d2', 'control', 'cnapp'],
     body: 'Protect stored records with access controls and encryption, moving records with an authenticated protected channel, and active use with isolation and least privilege. Tailor safeguards to flows, contractual requirements and endpoints.',
     tip: 'Match the control to the boundary. Storage encryption alone cannot stop someone already allowed to open a document from forwarding it.',
     cards: [
       [
         'Data loss prevention (DLP)',
         'Which capability identifies sensitive content and enforces rules on outbound movement?',
+        'A content rule can detect identifiers and stop an unauthorized transfer even when the sender can legitimately read the file.',
       ],
       [
         'Digital rights management (DRM)',
         'Which mechanism can enforce persistent usage rights such as preventing printing after download in a supported client?',
+        'Usage controls travel with the content in supported applications. The viewing client enforces restrictions such as disabling printing.',
       ],
       [
         'Cloud access security broker (CASB)',
         'Which service mediates or monitors use of cloud applications against enterprise policy?',
+        'A broker applies enterprise rules to cloud application use, including visibility into services employees access.',
       ],
       [
         'Cloud-native application protection platform (CNAPP)',
         'Which platform combines cloud posture and workload protection across development and operation?',
+        'These platforms combine cloud configuration and workload protection across the build and runtime stages.',
       ],
     ],
     cases: [
@@ -777,22 +1007,29 @@ const lessons = [
     id: '3.1',
     title: 'Design for failure and misuse',
     ch: '8',
-    refs: ['eng', 'zta', 'd3'],
+    refs: ['eng', 'zta', 'd3', 'sod', 'least', 'refmon'],
     body: 'Use least privilege, secure defaults and independent layers of protection. Check authorization for each operation. Keep the design understandable and consider what happens when dependencies fail. Separate incompatible duties or require two people for a sensitive action.',
     tip: 'Fail securely for access decisions while respecting life safety. A protected record and an emergency exit have different failure requirements.',
     cards: [
-      ['Complete mediation', 'Which principle requires checking each access to a protected object?'],
+      [
+        'Complete mediation',
+        'Which principle requires checking each access to a protected object?',
+        'Check every operation on a protected object. An earlier successful decision can become stale after permissions change.',
+      ],
       [
         'Secure default',
         'Which principle starts with restrictive settings until permission is explicitly granted?',
+        'A new account begins without sensitive permissions. A positive grant is needed before it can use them.',
       ],
       [
         'Defense in depth',
         'What combines independent safeguards so one failure is less likely to expose the asset?',
+        'Independent controls at several boundaries can still protect an asset if one safeguard fails.',
       ],
       [
         'Two-person integrity',
         'What requires two authorized individuals to participate in a critical operation?',
+        'Two authorized people must participate in the same critical operation. Splitting work across different stages is a broader separation-of-duties pattern.',
       ],
     ],
     cases: [
@@ -820,6 +1057,19 @@ const lessons = [
         'Trust any signed-in account for the full duration of employment',
         'Location alone grants no implicit trust. Access is authorized for the resource and context and should be reevaluated when relevant conditions change.',
       ],
+      [
+        'The same employee may request or approve payments for other teams, but may never approve a payment they requested. Which control enforces the rule with the least disruption?',
+        'Compare requester and approver identities for each payment and block a match',
+        'Prohibit every employee from holding both job roles at the same time',
+        'Require a fresh sign-in each time the employee approves a payment',
+        'Have supervisors review a daily report of all self-approved payments',
+        'The conflict depends on the transaction. A dynamic separation-of-duties check protects each payment while retaining legitimate work on others.',
+        [
+          'Static role exclusion blocks the conflict but also prevents the explicitly permitted work on unrelated payments.',
+          'Fresh authentication can confirm who acted. It still allows the same person to perform both steps.',
+          'A review detects the conflict after approval. The requirement is to prevent it.',
+        ],
+      ],
     ],
     example:
       'An employee can create an invoice but must ask a second person to approve it. That is separation of duties. If two officers must act together to open a protected vault, the stronger clue is simultaneous two-person control.',
@@ -832,16 +1082,26 @@ const lessons = [
     body: 'Bell-LaPadula protects confidentiality by controlling movement to lower classifications. Strict Biba protects integrity by preventing less trusted information from contaminating more trusted levels. Clark-Wilson uses constrained transactions and separation of duties. Brewer-Nash uses access history to avoid conflicts.',
     tip: 'For the classic strict rules, Bell-LaPadula forbids reading up and writing down. Strict Biba forbids reading down and writing up. Always identify the protected property first.',
     cards: [
-      ['Bell-LaPadula', 'Which model focuses on preventing disclosure across classification levels?'],
+      [
+        'Bell-LaPadula',
+        'Which model focuses on preventing disclosure across classification levels?',
+        'The classic confidentiality rules block reading up and writing down to keep classified data from flowing to a lower level.',
+      ],
       [
         'Strict Biba',
         'Which integrity model prevents a high-integrity subject from reading lower-integrity input?',
+        'Strict integrity rules block reading down and writing up so lower-integrity inputs cannot contaminate trusted data.',
       ],
       [
         'Clark-Wilson',
         'Which commercial integrity model requires well-formed transactions through authorized programs?',
+        'Approved programs transform valid records into another valid state. A balanced ledger update is the classic business example.',
       ],
-      ['Brewer-Nash', 'Which model changes future access based on prior contact with competing clients?'],
+      [
+        'Brewer-Nash',
+        'Which model changes future access based on prior contact with competing clients?',
+        'The decision depends on prior access. Serving one client can restrict access to a competitor’s information later.',
+      ],
     ],
     cases: [
       [
@@ -880,15 +1140,25 @@ const lessons = [
     body: 'Translate a requirement into an observable result. Select a baseline, scope it to the system and tailor it with documented reasoning. Assess implementation and residual risk. Where a required measure is infeasible, obtain approval for an adequate alternative.',
     tip: 'Classify a control by its primary function in the situation. An alert detects. An automatic block can prevent.',
     cards: [
-      ['Preventive control', 'What class of safeguard stops an undesired action before it succeeds?'],
-      ['Detective control', 'What class of safeguard identifies and signals a condition that has occurred?'],
+      [
+        'Preventive control',
+        'What class of safeguard stops an undesired action before it succeeds?',
+        'A pre-approval gate stops an unapproved action before it takes effect. Classify a control by its job in the scenario.',
+      ],
+      [
+        'Detective control',
+        'What class of safeguard identifies and signals a condition that has occurred?',
+        'An alert reveals an event or condition. A separate decision or mechanism may be required to stop it.',
+      ],
       [
         'Corrective control',
         'What class of safeguard fixes an identified problem or restores an acceptable state?',
+        'Restoring a valid configuration fixes an existing problem. A monitor can identify the same problem without correcting it.',
       ],
       [
         'Compensating control',
         'What is an approved alternative that meets the intent of a safeguard that cannot be applied as specified?',
+        'The replacement must satisfy the original protection goal and be accepted by the proper authority. Document how it was evaluated.',
       ],
     ],
     cases: [
@@ -902,25 +1172,35 @@ const lessons = [
       ],
     ],
     example:
-      'A regulation requires reviewed access to a sensitive dataset. An audit log records access but cannot approve it in advance. A pre-access approval workflow prevents unapproved access, while the log supports later detection and investigation.',
+      'An internal rule requires approval before access to a sensitive dataset. An audit log records access but cannot approve it in advance. A pre-access approval workflow prevents unapproved access, while the log supports later detection and investigation.',
   },
   {
     id: '3.4',
     title: 'Hardware trust and isolation',
     ch: '8',
-    refs: ['eng', 'key', 'd3'],
-    body: "A trusted platform module (TPM) can anchor device identity and store measurements. A hardware security module (HSM) can protect central keys and perform restricted cryptographic operations. Isolation mechanisms prevent one workload from freely reading another's memory.",
+    refs: ['eng', 'key', 'd3', 'refmon', 'kernel', 'tcb'],
+    body: "A trusted platform module (TPM) can anchor device identity and store measurements. A hardware security module (HSM) can protect central keys and perform restricted cryptographic operations. Isolation mechanisms prevent one workload from freely reading another's memory. A reference monitor describes the access checks a system must perform. The security kernel implements those checks within the wider trusted computing base (TCB). Require complete mediation, protection from change and a design small enough to verify.",
     tip: 'Choose a device trust anchor for endpoint state and a managed key boundary for a central signing service.',
     cards: [
-      ['TPM', 'What device-bound component commonly anchors measured boot on a laptop?'],
+      [
+        'TPM',
+        'What device-bound component commonly anchors measured boot on a laptop?',
+        'A trusted platform module can record measurements tied to one device and support evidence about how it booted.',
+      ],
       [
         'HSM',
         "Which dedicated module can protect a certification authority's signing key while performing authorized operations?",
+        'A hardware security module can perform authorized signing within a protected boundary while keeping key material inside.',
       ],
-      ['Memory protection', 'Which mechanism isolates the address spaces of independent processes?'],
+      [
+        'Memory protection',
+        'Which mechanism isolates the address spaces of independent processes?',
+        'An operating system can isolate address spaces so that one process cannot freely read another process’s data.',
+      ],
       [
         'Attestation',
         "Which process presents verifiable evidence of a platform's measured state to another party?",
+        'A verifier evaluates evidence of device state against policy. A serial number alone shows which device claims to be present.',
       ],
     ],
     cases: [
@@ -940,6 +1220,19 @@ const lessons = [
         'An encrypted backup of a shared signing workstation',
         'Restricted key operations inside a hardware boundary let authorized jobs sign without distributing the signing material.',
       ],
+      [
+        'An assurance team is documenting an operating system. One section specifies that every access must be checked by a protected, verifiable mechanism. Which term names this design concept?',
+        'Reference monitor',
+        'Security kernel',
+        'Trusted computing base',
+        'Trusted platform module',
+        'The reference monitor describes the requirements for access mediation. Look for the request to name the concept before identifying its implementation.',
+        [
+          'The security kernel is the concrete set of components implementing the reference monitor concept.',
+          'The trusted computing base includes all protection mechanisms relied on to enforce policy, a broader scope.',
+          'A TPM can support measured boot and device identity. It does not describe the universal access-checking concept.',
+        ],
+      ],
     ],
     example:
       'A laptop proves its measured boot state to an access service using a device-bound trust anchor. A separate company signing service protects a central private key inside a hardened module. The first is a device assurance problem, the second a key custody problem.',
@@ -948,19 +1241,29 @@ const lessons = [
     id: '3.5',
     title: 'Cloud, virtualization and operational technology',
     ch: '9',
-    refs: ['cloud', 'ot', 'd3', 'airmf'],
-    body: 'Pin down who maintains each layer. A provider may maintain physical infrastructure while the customer configures access, data and guest software. Virtual machines and containers have different isolation boundaries. In operational technology (OT), assess safety and availability before making a change.',
+    refs: ['cloud', 'ot', 'd3', 'airmf', 'cloudmodels'],
+    body: 'Pin down who maintains each layer. A provider may maintain physical infrastructure while the customer configures access, data and guest software. Virtual machines and containers have different isolation boundaries. In operational technology (OT), assess safety and availability before making a change. In infrastructure as a service (IaaS) the customer typically manages the guest OS. Platform as a service (PaaS) shifts the runtime and OS to the provider. In software as a service (SaaS), the provider operates the application too. Check data and access duties under each contract.',
     tip: 'Identify the service model and the hazard. A safe maintenance strategy for a web server may be unsafe for an industrial controller.',
     cards: [
-      ['Hypervisor', 'Which layer manages guest virtual machines on a host?'],
-      ['Container', 'Which packaging approach commonly isolates processes while sharing the host kernel?'],
+      [
+        'Hypervisor',
+        'Which layer manages guest virtual machines on a host?',
+        'This layer controls how guests use host resources and provides isolation between virtual machines.',
+      ],
+      [
+        'Container',
+        'Which packaging approach commonly isolates processes while sharing the host kernel?',
+        'A container usually packages an application and its dependencies while sharing the host kernel, unlike a full guest OS.',
+      ],
       [
         'Infrastructure as a service (IaaS)',
         'In which common cloud model does the customer manage the guest OS on rented virtual machines?',
+        'The provider supplies underlying infrastructure. The customer generally patches and configures the guest operating system.',
       ],
       [
         'Operational technology (OT)',
         'Which category monitors or controls physical processes such as industrial production?',
+        'These systems influence real processes such as pressure or power. Any maintenance plan must account for human safety and physical consequences.',
       ],
     ],
     cases: [
@@ -1001,18 +1304,25 @@ const lessons = [
     body: "Select protection for the business objective. Encryption provides confidentiality. Digital signatures support integrity and origin verification with trusted keys. A certificate binds an identity to a public key under an issuer's policy. Plan inventory, custody, rotation, revocation and retirement.",
     tip: 'A public document may need verified origin without secrecy. Plan algorithm transitions by inventorying dependencies, lifetimes and supplier support.',
     cards: [
-      ['Symmetric encryption', 'What approach uses a shared secret key for encryption and decryption?'],
+      [
+        'Symmetric encryption',
+        'What approach uses a shared secret key for encryption and decryption?',
+        'Both sides rely on a shared secret. Plan how authorized parties will obtain, protect and replace that secret.',
+      ],
       [
         'Public key certificate',
         'Which signed credential associates a public key with an identified subject?',
+        'The issuer attests to a binding between a subject and a public key. Verify that it matches the intended service.',
       ],
       [
         'Digital signature',
         "What lets recipients verify a publisher's origin and detect modifications with a trusted public key?",
+        'A trusted verification key lets recipients check integrity and origin while the published material remains readable.',
       ],
       [
         'Key rotation',
         'What lifecycle activity replaces a key according to policy while accounting for previously protected data?',
+        'A scheduled change must account for old protected data. Decide what must remain recoverable before retiring prior keys.',
       ],
     ],
     cases: [
@@ -1052,18 +1362,25 @@ const lessons = [
     body: 'Separate a failure of key custody from a failure of implementation or trust validation. When protection may have failed, preserve relevant evidence and involve the incident and key owners. Establish scope, use approved replacement procedures and validate recovery.',
     tip: 'If a trusted signing key is exposed, a valid-looking signature alone may no longer establish trustworthy origin. Include relying systems in the response.',
     cards: [
-      ['Key compromise', 'What event occurs when an unauthorized party obtains protected signing material?'],
+      [
+        'Key compromise',
+        'What event occurs when an unauthorized party obtains protected signing material?',
+        'Loss of exclusive control over a signing key calls trust in subsequent signatures into question. Involve the key owner promptly.',
+      ],
       [
         'Certificate revocation',
         'What invalidates a certificate before its scheduled expiry through the issuing authority?',
+        'An issuer can withdraw a certificate before expiry. Relying systems need a way to check that status.',
       ],
       [
         'Implementation assurance',
         'What evaluates whether a product correctly realizes its specified security protections?',
+        'Evaluation asks whether a product actually enforces the protections it claims, including how failures are handled.',
       ],
       [
         'Crypto agility',
         'What design property allows approved cryptographic components to be replaced without redesigning the entire service?',
+        'Inventory dependencies and design replaceable components so approved changes can be tested and introduced in stages.',
       ],
     ],
     cases: [
@@ -1090,18 +1407,22 @@ const lessons = [
       [
         'Site survey',
         'Which preselection assessment evaluates local hazards, utilities and surrounding land use?',
+        'Evaluate hazards, utility dependencies, access and nearby land uses before committing to a location.',
       ],
       [
         'Natural surveillance',
         'Which design strategy improves visibility using sight lines, windows and lighting?',
+        'Lighting and clear sight lines let people observe activity as part of the normal use of a space.',
       ],
       [
         'Standoff distance',
         'What is the physical separation between a potential external hazard and a protected structure?',
+        'A setback puts space between a hazard and the protected structure. It is one layer of a broader site design.',
       ],
       [
         'Common-mode failure',
         'What type of disruption defeats multiple protections through a shared dependency?',
+        'Redundant services sharing a single substation can both fail during the same outage. Trace their real dependencies.',
       ],
     ],
     cases: [
@@ -1128,15 +1449,22 @@ const lessons = [
       [
         'Uninterruptible power supply (UPS)',
         'What equipment bridges a short electrical interruption while backup power starts?',
+        'Stored energy supplies immediate power through a short interruption. Verify runtime under actual load and test the transfer.',
       ],
       [
         'Generator',
         'What equipment provides longer-duration local electrical supply when fueled and maintained?',
+        'This source can supply power for longer outages once it starts. Fuel, maintenance and tested changeover determine usable capacity.',
       ],
-      ['HVAC', 'Which facility system regulates temperature, airflow and related environmental conditions?'],
+      [
+        'HVAC',
+        'Which facility system regulates temperature, airflow and related environmental conditions?',
+        'Heating, ventilation and air conditioning keep temperature, humidity and airflow within equipment operating limits.',
+      ],
       [
         'Early warning detection',
         'What type of safeguard reports incipient smoke or water before extensive damage occurs?',
+        'An early alert gives responders time to act. Detection and automatic suppression serve different functions.',
       ],
     ],
     cases: [
@@ -1156,19 +1484,29 @@ const lessons = [
     id: '3.10',
     title: 'Manage the system lifecycle',
     ch: '8, 9',
-    refs: ['rmf', 'eng', 'd3'],
+    refs: ['rmf', 'eng', 'd3', 'continuous'],
     body: 'Tie requirements to design, implementation, assessment, authorization and ongoing monitoring. Record assumptions and revisit them when exposure changes. Retirement includes data migration, account closure, dependency cleanup and sanitization.',
     tip: 'Deployment approval is based on a defined context. A major change may invalidate the previous risk decision.',
     cards: [
       [
         'Requirements traceability',
         'What connects a stated protection need to design decisions and test evidence?',
+        'Follow a requirement from its origin to design choices, implementation and the evidence used to verify it.',
       ],
-      ['Authorization decision', 'What formal decision permits operation after review of remaining risk?'],
-      ['Continuous monitoring', 'What ongoing activity checks control performance and changes in risk?'],
+      [
+        'Authorization decision',
+        'What formal decision permits operation after review of remaining risk?',
+        'The accountable authority decides whether the remaining risk is acceptable for a defined context and period.',
+      ],
+      [
+        'Continuous monitoring',
+        'What ongoing activity checks control performance and changes in risk?',
+        'Keep checking whether controls work as the system and its environment change. Material changes can trigger a new decision.',
+      ],
       [
         'Decommissioning',
         'Which phase removes access, migrates required records and safely retires components?',
+        'Before retiring a component, map dependent jobs, migrate required records, remove permissions and address the old media.',
       ],
     ],
     cases: [
@@ -1188,14 +1526,30 @@ const lessons = [
     id: '4.1a',
     title: 'Trace a packet through the layers',
     ch: '11',
-    refs: ['network', 'd4', 'net6'],
+    refs: ['network', 'd4', 'net6', 'nd'],
     body: 'The OSI model separates physical signals, data link frames, network packets, transport, sessions, presentation and applications. Typical switches use link addresses. Routers forward between IP networks. Transport ports distinguish services. Treat these as diagnostic boundaries, since actual products can span layers.',
     tip: 'If a question mentions an address, identify its scope. A hardware address is local to a link. A routed address connects networks.',
     cards: [
-      ['Physical layer', 'Which OSI layer carries bits through cable, radio or light?'],
-      ['Data link layer', 'Which OSI layer includes Ethernet framing and MAC addressing?'],
-      ['Network layer', 'Which OSI layer makes routing decisions using IP addresses?'],
-      ['Transport layer', 'Which OSI layer includes TCP ports and reliable stream delivery?'],
+      [
+        'Physical layer',
+        'Which OSI layer carries bits through cable, radio or light?',
+        'Layer 1 concerns the transmission of bits. A failed cable or loss of optical signal is a clue.',
+      ],
+      [
+        'Data link layer',
+        'Which OSI layer includes Ethernet framing and MAC addressing?',
+        'Layer 2 delivers frames across the local link. Ethernet uses MAC addresses at this layer.',
+      ],
+      [
+        'Network layer',
+        'Which OSI layer makes routing decisions using IP addresses?',
+        'Layer 3 routes packets between networks. A missing route to a remote IP subnet points here.',
+      ],
+      [
+        'Transport layer',
+        'Which OSI layer includes TCP ports and reliable stream delivery?',
+        'Layer 4 includes TCP and UDP ports. TCP provides reliable ordered delivery, while UDP supplies datagrams.',
+      ],
     ],
     cases: [
       [
@@ -1224,7 +1578,7 @@ const lessons = [
       ],
     ],
     example:
-      'Unicast selects one interface. Multicast reaches subscribed group members. Anycast reaches one instance selected by routing from a shared address. IPv4 also supports broadcast. IPv6 uses multicast for functions that previously used broadcast.',
+      'Unicast selects one interface. Multicast reaches subscribed group members. Anycast reaches one instance selected by routing from a shared address. IPv4 also supports broadcast. IPv6 uses multicast for functions that previously used broadcast. IPv6 Neighbor Discovery helps a host find local routers and resolve neighbors’ link-layer addresses.',
   },
   {
     id: '4.1b',
@@ -1234,18 +1588,25 @@ const lessons = [
     body: 'Separate public, user, administration and sensitive workloads. A VLAN creates a logical link-layer boundary. Enforce inter-zone rules through gateways or distributed policy. Zero trust evaluates access to each resource using identity, device and context rather than relying on location.',
     tip: 'A flat internal network allows unnecessary peer communication. Trace the allowed path from one workload to the next.',
     cards: [
-      ['East-west traffic', 'Which flow moves laterally between internal workloads?'],
+      [
+        'East-west traffic',
+        'Which flow moves laterally between internal workloads?',
+        'A call from an application service to its database stays inside the environment. Perimeter filtering alone can miss this path.',
+      ],
       [
         'North-south traffic',
         'What term describes traffic entering or leaving a defined network environment?',
+        'A request crossing the defined external boundary into a hosted application follows this direction.',
       ],
       [
         'Microsegmentation',
         'What technique restricts workload-to-workload communication with granular policy?',
+        'Use policy at individual workload boundaries to limit lateral communication even between hosts on the same segment.',
       ],
       [
         'Demilitarized zone (DMZ)',
         'What separate network zone hosts externally reachable services between trust boundaries?',
+        'This separate zone places exposed services behind defined rules and limits their onward access to internal resources.',
       ],
     ],
     cases: [
@@ -1273,6 +1634,19 @@ const lessons = [
         'A permanent encrypted tunnel with mutual authentication',
         'The stated requirement excludes a live path. A logical policy or encrypted link can still include one. Govern removable transfers separately.',
       ],
+      [
+        'Two services on the same virtual network can reach each other directly. One must reach a database on a specific port, while the other must never connect. Workloads move between hosts daily. What best preserves that distinction?',
+        'Enforce service-specific policies that follow the workloads and deny other database flows',
+        'Route all internet-bound requests through an authenticated gateway',
+        'Place both services in a dedicated application VLAN and allow that VLAN to the database',
+        'Log internal connections and have the service owners review them frequently',
+        'This is internal traffic between changing workloads. Enforcement attached to workload identity can allow the required path across host moves.',
+        [
+          'The database flow stays inside the network and may never reach that gateway.',
+          'The proposed rule still treats both services as equivalent. Moving the pair into a new segment leaves the distinction unresolved.',
+          'Connection review can reveal violations after they occur. The second service must be prevented from connecting.',
+        ],
+      ],
     ],
     example:
       'A customer visits a public web service. The request reaches the edge, then a private application and database. Allow only required flows between those zones. A policy that protects only the internet edge misses internal service-to-service communication.',
@@ -1282,13 +1656,29 @@ const lessons = [
     title: 'Network performance and control',
     ch: '11',
     refs: ['d4', 'network', 'traffic'],
-    body: 'Capacity is the available bandwidth. Throughput is the achieved rate. Latency measures delay and jitter measures its variation. Software-defined networks separate decisions in a control plane from data forwarding. Protect the management interfaces and central controllers.',
+    body: 'Bandwidth describes the rated capacity of a link. Throughput is the achieved rate. Latency measures delay and jitter measures its variation. Software-defined networks separate decisions in a control plane from data forwarding. Protect the management interfaces and central controllers.',
     tip: 'A voice call can sound broken despite adequate average capacity. Look for timing variation and packet loss before buying bandwidth.',
     cards: [
-      ['Latency', 'Which metric measures delay from sender to receiver?'],
-      ['Jitter', 'Which metric describes variation in packet delay?'],
-      ['Throughput', 'Which metric describes the rate of data actually delivered?'],
-      ['Bandwidth', "Which metric describes a link's theoretical carrying capacity?"],
+      [
+        'Latency',
+        'Which metric measures delay from sender to receiver?',
+        'Measure the elapsed delay for a packet or request. Check whether the figure describes one way or a round trip.',
+      ],
+      [
+        'Jitter',
+        'Which metric describes variation in packet delay?',
+        'Compare successive delays. A fluctuating arrival pattern can disrupt audio despite adequate capacity.',
+      ],
+      [
+        'Throughput',
+        'Which metric describes the rate of data actually delivered?',
+        'Measure how much data actually passes per unit of time. Congestion and overhead can reduce the observed rate.',
+      ],
+      [
+        'Bandwidth',
+        "Which metric describes a link's theoretical carrying capacity?",
+        'A rated link capacity describes the potential rate. A transfer test tells you what the path delivered.',
+      ],
     ],
     cases: [
       [
@@ -1339,12 +1729,22 @@ const lessons = [
       [
         'Network access control (NAC)',
         'What checks device compliance before allowing normal network admission?',
+        'Evaluate a device’s identity and posture at admission. A noncompliant device may receive restricted access to an update service.',
       ],
-      ['Stateful firewall', 'Which device tracks connection state when evaluating return traffic?'],
-      ['Router', 'What device forwards traffic between IP networks according to routes?'],
+      [
+        'Stateful firewall',
+        'Which device tracks connection state when evaluating return traffic?',
+        'A record of established connections lets the filter distinguish expected return traffic from a new inbound request.',
+      ],
+      [
+        'Router',
+        'What device forwards traffic between IP networks according to routes?',
+        'The device chooses a next hop toward an IP destination. A typical link-layer switch instead forwards local frames.',
+      ],
       [
         'Out-of-band management',
         'What arrangement maintains a separate administration path if the production network fails?',
+        'An independent administration route can remain available during a production routing failure. Protect that path separately.',
       ],
     ],
     cases: [
@@ -1387,13 +1787,23 @@ const lessons = [
       [
         'Radio site survey',
         'What predeployment activity maps wireless coverage, interference and signal quality?',
+        'Measure coverage and interference in the actual workspace. A changed floor plan or equipment layout can alter the result.',
       ],
       [
         'IEEE 802.1X',
         'Which standard supports port-based network access control on wired and enterprise wireless networks?',
+        'The endpoint presents credentials through a switch or access point to an authentication service before ordinary network access is granted.',
       ],
-      ['Optical fiber', 'Which common cable medium carries light and resists electromagnetic interference?'],
-      ['Path diversity', 'What design ensures redundant circuits avoid a common physical route?'],
+      [
+        'Optical fiber',
+        'Which common cable medium carries light and resists electromagnetic interference?',
+        'Light carries the signal through the fiber. This helps in locations where electrical noise would interfere with copper.',
+      ],
+      [
+        'Path diversity',
+        'What design ensures redundant circuits avoid a common physical route?',
+        'Verify the physical cable routes. Two carriers that share one conduit can fail together when it is damaged.',
+      ],
     ],
     cases: [
       [
@@ -1420,17 +1830,30 @@ const lessons = [
     id: '4.3a',
     title: 'Select a protected channel',
     ch: '12',
-    refs: ['vpn', 'd4'],
+    refs: ['vpn', 'd4', 'tls13', 'ssh'],
     body: 'Choose where a protected channel begins and ends. TLS commonly protects an application connection. IPsec can protect IP traffic between gateways. SSH supports protected remote administration. Authenticate the intended peer and check the entire path, including segments after termination.',
     tip: 'A tunnel to a gateway stops protecting data at that gateway. Draw the remaining hops.',
     cards: [
-      ['Transport Layer Security (TLS)', 'Which protocol commonly protects an HTTPS application session?'],
-      ['IPsec', 'Which suite commonly protects IP traffic between two site gateways?'],
+      [
+        'Transport Layer Security (TLS)',
+        'Which protocol commonly protects an HTTPS application session?',
+        'A protected HTTPS connection ends where TLS terminates. If a proxy opens another connection, assess that hop separately.',
+      ],
+      [
+        'IPsec',
+        'Which suite commonly protects IP traffic between two site gateways?',
+        'A gateway tunnel can cover traffic from several applications at the IP layer. Trace the path beyond each gateway too.',
+      ],
       [
         'Secure Shell (SSH)',
         'Which protocol commonly provides a protected command-line administration session?',
+        'SSH provides authenticated remote administration over a protected channel. Verify the identity of the remote host.',
       ],
-      ['Mutual TLS', 'Which TLS configuration authenticates both peers using certificates?'],
+      [
+        'Mutual TLS',
+        'Which TLS configuration authenticates both peers using certificates?',
+        'The client also presents a certificate. The service must still decide what that authenticated client is permitted to do.',
+      ],
     ],
     cases: [
       [
@@ -1449,6 +1872,19 @@ const lessons = [
         'A guest wireless network',
         'Gateway-to-gateway IPsec can cover multiple selected IP flows. The other options do not protect the full path requirement.',
       ],
+      [
+        'A browser establishes HTTPS to a gateway that must inspect messages. The gateway forwards requests over a separate untrusted segment. Backend policy requires proof that the peer is the approved gateway. Which design fits best?',
+        'Use a second TLS connection with mutual authentication and authorize the gateway identity',
+        'Use server-authenticated TLS to the backend and rely only on the browser’s original session',
+        'Pass the original encrypted session through the gateway without terminating it',
+        'Use a site tunnel between routers and allow any host on the gateway subnet',
+        'A separate mutually authenticated connection protects the second hop and lets the backend check the gateway’s identity against its policy.',
+        [
+          'Server authentication lets the gateway verify the backend. It supplies no client certificate proving which gateway called the backend.',
+          'End-to-end pass-through would prevent the required inspection at this gateway.',
+          'A tunnel authenticates the routers. Subnet membership is weaker evidence than proof of the specified peer.',
+        ],
+      ],
     ],
     example:
       'A branch protects inter-office traffic with IPsec between gateways. Sensitive application sessions may still use TLS across the local networks at either end. Each layer covers a different section of the journey.',
@@ -1457,25 +1893,29 @@ const lessons = [
     id: '4.3b',
     title: 'Remote work and supplier connections',
     ch: '12',
-    refs: ['zta', 'vpn', 'd4'],
+    refs: ['zta', 'vpn', 'd4', 'least'],
     body: 'Define which people, devices and services need access and for how long. Restrict vendor connections to a monitored entry point and named targets. Apply strong authentication, expiration and logging. For meetings, manage invitations, participants and recording access.',
     tip: 'A protected transport channel cannot decide which administration tasks a vendor should be allowed to perform.',
     cards: [
       [
         'Full tunnel',
         'Which VPN arrangement routes all relevant client traffic through the enterprise tunnel?',
+        'Route the intended internet and private traffic through the protected connection so central inspection can cover both.',
       ],
       [
         'Split tunnel',
         'Which VPN arrangement sends some destinations through the enterprise and other traffic directly?',
+        'Selected destinations use the enterprise path. Other traffic leaves directly, which can affect what central tools observe.',
       ],
       [
         'Bastion host',
         'What hardened intermediary concentrates controlled administrative access to protected systems?',
+        'A hardened intermediary centralizes entry to protected hosts. Restrict its onward access and record administrative activity.',
       ],
       [
         'Quality of service (QoS)',
         'What mechanism prioritizes delay-sensitive communication when a link is congested?',
+        'Traffic classes and queues can give voice priority when links are busy. Prioritization redistributes existing capacity.',
       ],
     ],
     cases: [
@@ -1507,12 +1947,25 @@ const lessons = [
     body: 'Identify the subject, asset, operation and constraints. A subject may be a person, service or device. Review both physical and logical access and compute effective permissions across nested groups, application-local grants and inherited rights.',
     tip: 'Removing one group does not establish that access is gone. Check the resulting permission at the target.',
     cards: [
-      ['Subject', 'Which participant initiates an access request?'],
-      ['Object', 'What resource is the target of an access decision?'],
-      ['Entitlement', 'What discrete right permits a particular action on an asset?'],
+      [
+        'Subject',
+        'Which participant initiates an access request?',
+        'A person, service or device can initiate a request. Identify who or what is asking before evaluating permission.',
+      ],
+      [
+        'Object',
+        'What resource is the target of an access decision?',
+        'The protected file, record or service receives the requested action. Its classification or ownership may affect the decision.',
+      ],
+      [
+        'Entitlement',
+        'What discrete right permits a particular action on an asset?',
+        'An individual grant such as exporting a report is a permission. A role can group many such grants.',
+      ],
       [
         'Effective access',
         'What is the actual resulting permission after direct, inherited and other applicable policies are evaluated?',
+        'Trace all applicable grants, restrictions, inheritance and conditions at the target. Removing one role may leave another path.',
       ],
     ],
     cases: [
@@ -1540,17 +1993,30 @@ const lessons = [
     id: '5.2',
     title: 'Proofing, authentication and factors',
     ch: '13',
-    refs: ['proof', 'identity', 'd5'],
-    body: 'Proofing establishes a real-world identity during enrollment. Authentication verifies control of the bound authenticators. Independent factors include something known, possessed or inherent. Evaluate recovery and enrollment as carefully as the primary sign-in. A false match admits an impostor and a false rejection turns away a legitimate user.',
+    refs: ['proof', 'identity', 'd5', 'idguide'],
+    body: 'Proofing establishes a real-world identity during enrollment. Authentication verifies control of the bound authenticators. Independent factors include something known, possessed or inherent. Evaluate recovery and enrollment as carefully as the primary sign-in. A false match admits an impostor and a false rejection turns away a legitimate user. NIST distinguishes identity assurance (IAL), authentication assurance (AAL) and federation assurance (FAL). Improving one does not automatically improve the others.',
     tip: 'A PIN and password both test knowledge. A bound device plus a local activation factor can supply two different factors.',
     cards: [
-      ['Identity proofing', 'Which enrollment process links evidence to a claimed real-world identity?'],
+      [
+        'Identity proofing',
+        'Which enrollment process links evidence to a claimed real-world identity?',
+        'Evidence links an applicant to a claimed identity during enrollment. Later sign-ins answer a different question about authenticator control.',
+      ],
       [
         'Authentication',
         'What process verifies control of a credential associated with an enrolled identity?',
+        'The claimant demonstrates control of an enrolled authenticator. Authorization still determines which operations are allowed.',
       ],
-      ['False acceptance rate', 'Which biometric error metric concerns impostors incorrectly admitted?'],
-      ['False rejection rate', 'Which biometric error metric concerns legitimate users incorrectly denied?'],
+      [
+        'False acceptance rate',
+        'Which biometric error metric concerns impostors incorrectly admitted?',
+        'Use impostor attempts as the denominator. A system that admits an impostor has made a security error.',
+      ],
+      [
+        'False rejection rate',
+        'Which biometric error metric concerns legitimate users incorrectly denied?',
+        'Use genuine attempts as the denominator. Making the comparison stricter may turn away more legitimate users.',
+      ],
     ],
     cases: [
       [
@@ -1585,20 +2051,30 @@ const lessons = [
     id: '5.3',
     title: 'Federation and token purpose',
     ch: '13',
-    refs: ['federate', 'oidc', 'd5'],
+    refs: ['federate', 'oidc', 'd5', 'idtoken', 'accesstoken', 'oauth', 'saml'],
     body: "Federation lets a relying party use an identity provider's assertion under a trust agreement. SAML commonly conveys XML assertions. OpenID Connect adds identity information to OAuth 2.0. An OAuth access token authorizes scoped resource access. Validate origin, audience and validity, then apply local permissions.",
     tip: 'A successful single sign-on can still lead to access denied. The application retains a resource authorization decision.',
     cards: [
       [
         'Identity provider (IdP)',
         'Which federation party authenticates a subscriber and issues an assertion?',
+        'The provider authenticates the subscriber and sends an assertion. The receiving service must evaluate that assertion before relying on it.',
       ],
       [
         'Relying party (RP)',
         'Which federation party consumes a trusted assertion to establish a local session?',
+        'The application trusts an issuer for particular claims. It validates the assertion and makes its own access decision.',
       ],
-      ['ID token', 'Which OpenID Connect artifact communicates authentication claims to the client?'],
-      ['Access token', 'Which OAuth artifact is presented to a resource server for delegated access?'],
+      [
+        'ID token',
+        'Which OpenID Connect artifact communicates authentication claims to the client?',
+        'The OpenID Connect client validates the authentication event and audience. This token is intended for the client application.',
+      ],
+      [
+        'Access token',
+        'Which OAuth artifact is presented to a resource server for delegated access?',
+        'A client presents this credential to a protected API. The API checks the intended resource, validity and applicable permissions.',
+      ],
     ],
     cases: [
       [
@@ -1625,9 +2101,22 @@ const lessons = [
         'Ask the partner to resend the same assertion over another channel',
         'An assertion can establish identity. The service still must authorize the requested action under its policy.',
       ],
+      [
+        'A client signs in a user through OpenID Connect and calls a separate payroll API. The API receives a valid ID token whose audience is the client. What should it require instead?',
+        'An access token intended for payroll with the necessary permission',
+        'The same ID token after the client has verified its issuer',
+        'A refresh token obtained during the original sign-in',
+        'An access token from the trusted issuer intended for a different API',
+        'The payroll service is a resource server. It must validate a token meant for that resource and enforce the authorization needed for the operation.',
+        [
+          'The ID token communicates authentication to the client. Client validation does not change its audience or purpose.',
+          'A refresh token is used with the authorization server to obtain new access tokens. It is not an API credential.',
+          'Trusting the issuer alone ignores which resource was meant to receive the token.',
+        ],
+      ],
     ],
     example:
-      'A partner signs in through its own provider. The receiving application verifies the assertion is genuine, intended for this service and within its validity window. Only then does it apply its local policy for the requested report.',
+      'A partner signs in through its own provider. The receiving application verifies the assertion is genuine, intended for this service and within its validity window. Only then does it apply its local policy for the requested report. With OpenID Connect, the ID token is for the client. An access token for a particular API goes to that API. When issued, a refresh token goes to the authorization server to obtain another access token.',
   },
   {
     id: '5.4',
@@ -1637,18 +2126,25 @@ const lessons = [
     body: 'RBAC groups permissions into job roles. ABAC evaluates attributes of the subject, object, action and environment. Under DAC an owner can grant rights. MAC applies centrally imposed labels and clearance rules. A policy decision point evaluates a request. A policy enforcement point applies that decision.',
     tip: 'Look for the deciding information. A static job function suggests a role. A changing condition such as device posture suggests a contextual rule.',
     cards: [
-      ['Role-based access control (RBAC)', 'Which model bundles permissions around defined job functions?'],
+      [
+        'Role-based access control (RBAC)',
+        'Which model bundles permissions around defined job functions?',
+        'A job assignment confers a defined bundle of permissions. Role changes should trigger review of old bundles.',
+      ],
       [
         'Attribute-based access control (ABAC)',
         'Which model evaluates properties such as department, file sensitivity and device compliance together?',
+        'Evaluate the attributes of the requester, resource, action and environment together. Conditions such as shift and device status can change.',
       ],
       [
         'Discretionary access control (DAC)',
         'Which model allows an object owner discretion to share it with other users?',
+        'The owner has discretion to share under the system’s rules. Changing ownership can therefore affect who can grant access.',
       ],
       [
         'Mandatory access control (MAC)',
         'Which model centrally enforces sensitivity labels that local owners cannot override?',
+        'The system enforces centrally defined labels and authorizations. An owner cannot waive the restriction for a colleague.',
       ],
     ],
     cases: [
@@ -1676,16 +2172,29 @@ const lessons = [
     id: '5.5',
     title: 'Joiners, movers and leavers',
     ch: '14',
-    refs: ['control', 'scim', 'd5'],
+    refs: ['control', 'scim', 'd5', 'sod'],
     body: 'Start from a reliable lifecycle event. Grant approved access, remove outdated rights, confirm target changes and retain evidence. Recertification checks continuing need. SCIM standardizes provisioning operations across compatible systems. Include nonhuman accounts with named owners.',
     tip: 'An identity record can be inactive while a downstream account, active session or API credential survives. Validate each risk path.',
     cards: [
-      ['Provisioning', 'What process creates accounts and assigns approved access?'],
-      ['Deprovisioning', 'What process removes access when the entitlement or relationship ends?'],
-      ['Access certification', 'What periodic review asks accountable owners to confirm continuing need?'],
+      [
+        'Provisioning',
+        'What process creates accounts and assigns approved access?',
+        'After an approved event, create the target account or assign permissions and verify the resulting state.',
+      ],
+      [
+        'Deprovisioning',
+        'What process removes access when the entitlement or relationship ends?',
+        'Close every relevant access path, including local accounts and active sessions. Confirm that the target enforced the removal.',
+      ],
+      [
+        'Access certification',
+        'What periodic review asks accountable owners to confirm continuing need?',
+        'An accountable reviewer decides whether existing rights remain justified. Follow up on the revocations the reviewer requested.',
+      ],
       [
         'Privilege creep',
         'What is the gradual accumulation of unnecessary rights through successive changes of role?',
+        'Each transfer can leave old grants in place. Over time the person gains more authority than their current duties require.',
       ],
     ],
     cases: [
@@ -1713,6 +2222,19 @@ const lessons = [
         'Exclude nonhuman identities from the next certification',
         'Determine what depends on each service account. Assign an accountable owner for justified access and retire unnecessary accounts safely.',
       ],
+      [
+        'A mover’s old role is gone from the identity platform. The destination still permits a conflicting approval through a nested local group. Which evidence best supports closing the remediation?',
+        'Effective permission checks showing the old approval is blocked and authorized work still succeeds',
+        'A successful provisioning event removing the central role',
+        'A new access certification signed by the receiving manager',
+        'A log proving the user was forced to sign in again after the transfer',
+        'Verify both the prohibited and the permitted outcome at the enforcement point. That tests the local path as well as the business requirement.',
+        [
+          'A successful change to one assignment leaves the local group path untested.',
+          'A manager can confirm the intended state. The approval does not show what the application actually enforces.',
+          'Reauthentication renews the session but can reissue the same excessive permissions.',
+        ],
+      ],
     ],
     example:
       'A transfer simultaneously adds purchasing rights and leaves a vendor approval grant active. Treat both sides of the move as one access decision. Test for conflicting rights before the change, then verify removals in the application.',
@@ -1721,20 +2243,30 @@ const lessons = [
     id: '5.6',
     title: 'Implement trustworthy sign-in',
     ch: '13, 14',
-    refs: ['identity', 'oidc', 'scim', 'd5', 'a3', 'identity1'],
+    refs: ['identity', 'oidc', 'scim', 'd5', 'a3', 'identity1', 'ldap', 'webauthn'],
     body: 'Use the right protocol for each job. Kerberos uses tickets in a trusted realm. LDAP accesses directory information. SCIM manages identity objects. WebAuthn uses credentials bound to a relying party. Apply authorization on each protected request and require stronger verification for high-risk activity.',
     tip: 'A passwordless method can have different assurance depending on activation and recovery. Check whether the proof is bound to the intended service.',
     cards: [
       [
         'Kerberos',
         'Which authentication system relies on a key distribution center and time-limited service tickets?',
+        'A trusted key distribution center issues tickets for a realm. A service ticket lets the client authenticate to a particular service.',
       ],
-      ['LDAP', 'Which protocol is designed to access and manage directory information?'],
+      [
+        'LDAP',
+        'Which protocol is designed to access and manage directory information?',
+        'An application can query or update directory entries through this protocol, for example to look up group membership.',
+      ],
       [
         'SCIM',
         'Which standard manages users and groups across compatible service providers through an HTTP API?',
+        'A lifecycle system uses standardized HTTP operations for accounts and groups. A sign-in assertion alone does not manage those objects.',
       ],
-      ['WebAuthn', 'Which browser authentication standard binds public key credentials to a relying party?'],
+      [
+        'WebAuthn',
+        'Which browser authentication standard binds public key credentials to a relying party?',
+        'The browser and authenticator use credentials scoped to a relying party. The service checks the response for the expected origin and context.',
+      ],
     ],
     cases: [
       [
@@ -1770,19 +2302,29 @@ const lessons = [
     id: '6.1',
     title: 'Design a defensible assessment',
     ch: '15',
-    refs: ['test', 'control', 'd6'],
+    refs: ['test', 'control', 'd6', 'assessplan'],
     body: 'Define what the assessment must establish and for whom. Set criteria, population, time period, scope, authorization and independence. Choose evidence and sampling based on risk. Document limits so a reader understands what the result supports.',
     tip: 'A point-in-time observation cannot demonstrate consistent operation over an entire year.',
     cards: [
-      ['Assessment objective', 'What states the assurance question an evaluator must answer?'],
-      ['Scope', 'What limits an assessment to named systems, processes, dates and locations?'],
+      [
+        'Assessment objective',
+        'What states the assurance question an evaluator must answer?',
+        'State what must be established before choosing evidence. For instance, did every privileged grant have prior approval?',
+      ],
+      [
+        'Scope',
+        'What limits an assessment to named systems, processes, dates and locations?',
+        'The scope defines the population and period to which the result applies. Excluded services require separate evidence.',
+      ],
       [
         'Rules of engagement',
         'What agreement sets authorized testing boundaries, safeguards and stop conditions?',
+        'Agree on permitted activities, timing, contacts and safety stops before a test starts. A technical objective alone gives no authority.',
       ],
       [
         'Independence',
         'What quality is threatened when a reviewer must attest to controls they designed and operate?',
+        'Reviewing your own control creates a self-review risk. An evaluator free of operational responsibility can offer stronger assurance.',
       ],
     ],
     cases: [
@@ -1818,19 +2360,29 @@ const lessons = [
     id: '6.2a',
     title: 'Match evidence to the claim',
     ch: '15',
-    refs: ['test', 'd6'],
+    refs: ['test', 'd6', 'assessplan'],
     body: 'Examination uses artifacts, interviews elicit explanations and tests observe actual operation. A design can be sound but fail in use. Compare procedures, historical evidence and direct results. A finding is stronger when independent sources agree.',
     tip: 'Ask whether the evidence establishes intent, implementation or sustained operation. Select the method for the specific assertion.',
     cards: [
-      ['Examination', 'Which assessment method studies existing policies, configurations or logs?'],
-      ['Interview', "Which method elicits an operator's explanation of a process?"],
+      [
+        'Examination',
+        'Which assessment method studies existing policies, configurations or logs?',
+        'Reviewing records can establish documented intent or historical behavior. Check that the evidence covers the period claimed.',
+      ],
+      [
+        'Interview',
+        "Which method elicits an operator's explanation of a process?",
+        'The operator can explain exceptions and how a task works. Corroborate that description with records or observations.',
+      ],
       [
         'Control test',
         'Which method exercises a safeguard and observes its behavior against an expected result?',
+        'Exercise a control under agreed conditions and compare the observed response with a defined expectation.',
       ],
       [
         'Coverage analysis',
         'What compares the set of assessed items with the entire population or requirements?',
+        'Count what the assessment reached relative to the intended population. The untested portion remains uncertain.',
       ],
     ],
     cases: [
@@ -1850,6 +2402,19 @@ const lessons = [
         'The remaining systems have failed',
         'Divide 96 by 120. Coverage is 80%. Results for the remaining 24 systems are unknown.',
       ],
+      [
+        'An assessor suspects administrators can grant privileged access outside the ticket workflow. What sampling approach best detects missing approvals for grants made during the quarter?',
+        'Sample from target grant events and trace each to a prior authorization',
+        'Sample approved tickets and confirm that the matching grants succeeded',
+        'Sample the current privileged group and ask managers to certify current need',
+        'Compare the quarter’s total number of approved tickets to the number of grants',
+        'Start with the population that could contain bypasses. Include grants that were later removed, then check authorization, scope and timing for each sample.',
+        [
+          'Starting with approved requests excludes the very grants that lack a ticket.',
+          'A current snapshot can omit temporary grants and does not establish prior approval.',
+          'Matching totals can conceal unmatched entries. Compare the individual subjects, scopes and timestamps.',
+        ],
+      ],
     ],
     example:
       'An interview says every privileged grant is approved. An examiner selects grants from the target system and looks for prior approvals. Starting with completed approval tickets instead could hide grants that never went through the workflow.',
@@ -1858,17 +2423,30 @@ const lessons = [
     id: '6.2b',
     title: 'Select a test technique',
     ch: '15',
-    refs: ['d6', 'asvs'],
+    refs: ['d6', 'asvs', 'confirm', 'verify'],
     body: 'A vulnerability assessment identifies potential weaknesses. A separately authorized penetration test evaluates practical impact under agreed constraints. A synthetic transaction checks an expected workflow. Negative tests verify that disallowed behavior stays blocked. Interface tests examine behavior across boundaries.',
     tip: 'Evaluate what the result demonstrates. A tool finding needs validation before it becomes a confirmed business impact.',
     cards: [
       [
         'Synthetic transaction',
         "What repeatable simulated business action can check an end-to-end service from the user's perspective?",
+        'A repeatable simulated order can expose a broken checkout path even when every component reports healthy.',
       ],
-      ['Misuse case test', 'Which test verifies that an explicitly forbidden business action is rejected?'],
-      ['Interface test', 'Which test checks that two components exchange data and handle errors as agreed?'],
-      ['Regression test', 'Which test checks that a change did not break previously working behavior?'],
+      [
+        'Misuse case test',
+        'Which test verifies that an explicitly forbidden business action is rejected?',
+        'Define a forbidden outcome and expect an explicit refusal. A successful authorized transaction gives no evidence about that boundary.',
+      ],
+      [
+        'Interface test',
+        'Which test checks that two components exchange data and handle errors as agreed?',
+        'Check the contract where components meet, including what happens when a dependent system returns an error.',
+      ],
+      [
+        'Regression test',
+        'Which test checks that a change did not break previously working behavior?',
+        'After a change, exercise previously working behavior for unintended effects. Repeating the original failing case checks the fix itself.',
+      ],
     ],
     cases: [
       [
@@ -1895,22 +2473,51 @@ const lessons = [
         "Actual impact depends entirely on the scanner's numeric rating",
         'A possible condition and its operational consequence are different claims. Determine exposure and validate within authorized scope.',
       ],
+      [
+        'A checkout change fixes a failure on the final payment screen. The exact failing transaction now succeeds. What test best answers the release manager’s remaining concern that the change affected previously working refunds?',
+        'Run the previously passing refund workflows against the revised build',
+        'Repeat the original failing payment with the original data',
+        'Review the approved design for the payment screen',
+        'Measure checkout response time under expected load',
+        'Regression testing checks for unintended effects on other working behavior. Here the specific risk is damage to refunds.',
+        [
+          'Repeating the original case confirms that the defect was fixed. That evidence is already available.',
+          'Design review can identify affected components but cannot demonstrate that refunds still execute correctly.',
+          'Performance measurements answer a timing question. Refund correctness is the outstanding requirement.',
+        ],
+      ],
     ],
     example:
-      'A checkout simulation finds that a payment fails even though each individual service reports healthy. Test the interface contract to locate the gap. After the repair, repeat the workflow as a regression check.',
+      'A checkout simulation finds that a payment fails even though each individual service reports healthy. Test the interface contract to locate the gap. After the repair, repeat the failed checkout to confirm the fix. Then run previously working refund and cancellation cases to check for regressions.',
   },
   {
     id: '6.3',
     title: 'Use meaningful performance measures',
     ch: '15',
-    refs: ['metrics', 'test', 'd6'],
+    refs: ['metrics', 'test', 'd6', 'continuous'],
     body: 'A useful measure has an owner, data source, denominator, target and time window. A key performance indicator (KPI) measures progress toward a goal. A key risk indicator (KRI) signals exposure. Compare like populations and validate data quality before interpreting trends.',
     tip: 'A count can rise because the monitored population grew. Calculate a rate before concluding that performance worsened.',
     cards: [
-      ['KPI', 'Which indicator tracks performance against a defined objective?'],
-      ['KRI', 'Which indicator signals increasing exposure relative to a risk threshold?'],
-      ['Baseline', 'What reference level lets a team judge subsequent changes?'],
-      ['Denominator', 'Which part of a coverage rate defines the total eligible population?'],
+      [
+        'KPI',
+        'Which indicator tracks performance against a defined objective?',
+        'A key performance indicator tracks progress toward a goal, such as finishing reviews within an agreed window.',
+      ],
+      [
+        'KRI',
+        'Which indicator signals increasing exposure relative to a risk threshold?',
+        'A key risk indicator tracks exposure, such as the share of critical services with overdue high-risk findings.',
+      ],
+      [
+        'Baseline',
+        'What reference level lets a team judge subsequent changes?',
+        'An initial measurement gives later observations a point of comparison. Keep collection rules stable across periods.',
+      ],
+      [
+        'Denominator',
+        'Which part of a coverage rate defines the total eligible population?',
+        'Include the whole relevant population. Omitting silent devices can make coverage appear stronger than it is.',
+      ],
     ],
     cases: [
       [
@@ -1945,20 +2552,30 @@ const lessons = [
     id: '6.4',
     title: 'Report and close findings',
     ch: '15',
-    refs: ['test', 'risk', 'd6'],
+    refs: ['test', 'risk', 'd6', 'confirm'],
     body: 'Describe the criterion, observed condition, evidence and business consequence. Agree a response, owner and deadline. Track exceptions with compensating measures, approval and expiry. Verify remediation before closing. Coordinate disclosure through the authorized process.',
     tip: 'An engineer saying a fix shipped is a reason to retest. It is not evidence that the control now works.',
     cards: [
-      ['Finding', 'What documented gap connects observed evidence to an unmet criterion?'],
+      [
+        'Finding',
+        'What documented gap connects observed evidence to an unmet criterion?',
+        'State the criterion, the condition observed and the evidence. Explain the consequence in terms the owner can act on.',
+      ],
       [
         'Management response',
         "What records the accountable party's planned action and timing for an audit issue?",
+        'The accountable party records its decision, owner and timing. The auditor evaluates the evidence when the action is complete.',
       ],
       [
         'Exception',
         'What authorized, bounded departure from a requirement includes residual risk and review conditions?',
+        'Document the scope, remaining risk, approval, interim safeguards and expiry so that an exception gets reviewed.',
       ],
-      ['Retest', 'What verifies a reported correction against the original failure condition?'],
+      [
+        'Retest',
+        'What verifies a reported correction against the original failure condition?',
+        'Recreate the conditions of the original failure and compare with the expected outcome. Deployment records alone cannot demonstrate a fix.',
+      ],
     ],
     cases: [
       [
@@ -2001,18 +2618,22 @@ const lessons = [
       [
         'SOC 1',
         'Which report family concerns service organization controls relevant to customer financial reporting?',
+        'Look for controls that could affect the customer’s financial reporting, such as an outsourced payroll calculation.',
       ],
       [
         'SOC 2',
         'Which report family addresses selected trust services criteria such as security and availability?',
+        'The report addresses applicable trust services criteria. Check which systems, criteria and customer responsibilities are in scope.',
       ],
       [
         'Type 1 report',
         'Which report type addresses design at a specified point without covering operating effectiveness across a period?',
+        'A point-in-time description and design assessment cannot establish how consistently controls operated through the past year.',
       ],
       [
         'Type 2 report',
         'Which report type includes testing of operating effectiveness over a defined period?',
+        'The auditor also examines operating effectiveness over a specified period. Check whether that period matches the one you need.',
       ],
     ],
     cases: [
@@ -2044,12 +2665,25 @@ const lessons = [
     body: 'Confirm authority and protect the scene. Prioritize volatile evidence when appropriate and safe. Record handling from collection through storage and transfer. Verify integrity, preserve originals and analyze controlled working copies. Distinguish observed facts from inferences.',
     tip: 'A matching integrity value supports unchanged content. It does not identify every custodian or prove the source was accurate.',
     cards: [
-      ['Chain of custody', 'What record tracks who collected, transferred and held evidence and when?'],
-      ['Order of volatility', 'What principle prioritizes collecting information likely to disappear first?'],
-      ['Forensic image', 'What controlled copy supports analysis while preserving the original medium?'],
+      [
+        'Chain of custody',
+        'What record tracks who collected, transferred and held evidence and when?',
+        'Track each handoff with dates, people and purpose. A content integrity check cannot tell you who transported the original.',
+      ],
+      [
+        'Order of volatility',
+        'What principle prioritizes collecting information likely to disappear first?',
+        'Some evidence disappears quickly when a system changes state. Prioritize preservation under authorized, safe procedures.',
+      ],
+      [
+        'Forensic image',
+        'What controlled copy supports analysis while preserving the original medium?',
+        'A documented acquisition preserves a representation of the source so investigators can analyze a working copy.',
+      ],
       [
         'Integrity verification',
         'What check determines whether a collected artifact has changed since a trusted reference was recorded?',
+        'Compare the artifact to a reliable recorded value. A match supports unchanged content but leaves provenance and accuracy as separate questions.',
       ],
     ],
     cases: [
@@ -2069,16 +2703,29 @@ const lessons = [
     id: '7.2',
     title: 'Make monitoring useful',
     ch: '16, 17',
-    refs: ['log', 'ir', 'd7'],
+    refs: ['log', 'ir', 'd7', 'logmgmt'],
     body: 'Identify the events needed for investigation, synchronize time and protect central records. A SIEM correlates events. SOAR coordinates response playbooks. UEBA highlights unusual behavior. Tune with analysts and protect sensitive log data from unnecessary collection.',
     tip: 'A high-risk anomaly is a lead. Check the context and the authority for automated action before disrupting a business process.',
     cards: [
-      ['SIEM', 'What central capability searches and correlates events across multiple log sources?'],
-      ['SOAR', 'Which capability coordinates response playbooks and automated actions across tools?'],
-      ['UEBA', 'Which analytics approach compares user and entity activity with expected behavior?'],
+      [
+        'SIEM',
+        'What central capability searches and correlates events across multiple log sources?',
+        'Security information and event management connects records across sources. A sign-in and a later administrative change can be examined together.',
+      ],
+      [
+        'SOAR',
+        'Which capability coordinates response playbooks and automated actions across tools?',
+        'Security orchestration, automation and response coordinates steps such as enrichment, ticket creation and requests for approval.',
+      ],
+      [
+        'UEBA',
+        'Which analytics approach compares user and entity activity with expected behavior?',
+        'User and entity behavior analytics compares an observation with a baseline. An anomaly needs context before anyone draws a conclusion.',
+      ],
       [
         'Time synchronization',
         'What control makes event timestamps across several hosts easier to order reliably?',
+        'Comparable clocks help order events across systems. Preserve original timestamps and record any known offsets.',
       ],
     ],
     cases: [
@@ -2110,10 +2757,26 @@ const lessons = [
     body: 'Define a vetted configuration, record scope and automate deployment. Compare actual settings against the approved baseline. Check change records before deciding whether a difference is unauthorized. Correct deviations or approve an updated baseline through change control.',
     tip: 'The newest observed state is not automatically the desired state. Preserve evidence before correcting unexplained changes.',
     cards: [
-      ['Configuration item', 'What individually managed component has tracked attributes and relationships?'],
-      ['Configuration drift', 'What describes the divergence of live settings from the approved state?'],
-      ['Hardening', 'What activity reduces unnecessary services, permissions and exposed functionality?'],
-      ['Version control', 'What keeps a traceable history of changes to configuration definitions?'],
+      [
+        'Configuration item',
+        'What individually managed component has tracked attributes and relationships?',
+        'A tracked server, service or configuration file can have an owner, a version and dependencies on other managed components.',
+      ],
+      [
+        'Configuration drift',
+        'What describes the divergence of live settings from the approved state?',
+        'Compare the observed state with the approved baseline. An approved emergency change may explain a difference.',
+      ],
+      [
+        'Hardening',
+        'What activity reduces unnecessary services, permissions and exposed functionality?',
+        'Remove unnecessary services and permissions before exposure. Maintain a documented baseline so the safer state can be reproduced.',
+      ],
+      [
+        'Version control',
+        'What keeps a traceable history of changes to configuration definitions?',
+        'A recorded sequence of revisions allows reviewers to see what changed and recover prior definitions. Approval is a separate step.',
+      ],
     ],
     cases: [
       [
@@ -2132,22 +2795,29 @@ const lessons = [
     id: '7.4',
     title: 'Control privileged work',
     ch: '16',
-    refs: ['control', 'cis', 'd7'],
+    refs: ['control', 'cis', 'd7', 'sod', 'least'],
     body: 'Grant the minimum capability for the task and require a business need for the particular information. Separate conflicting responsibilities, record privileged sessions and set expiry. Rotation and mandatory leave can surface irregularities concealed by constant control of a task.',
     tip: 'Separate approval from execution when a single person could conceal the entire transaction. Temporary access reduces standing exposure.',
     cards: [
-      ['Least privilege', 'Which principle grants only the capabilities necessary to perform assigned work?'],
+      [
+        'Least privilege',
+        'Which principle grants only the capabilities necessary to perform assigned work?',
+        'Match authority to the task. A technician who can restart a service may have no reason to read its customer records.',
+      ],
       [
         'Need to know',
         'Which principle requires a business reason to see particular information even when clearance is sufficient?',
+        'A person can hold a suitable clearance yet lack a work purpose for a particular report. Evaluate both requirements.',
       ],
       [
         'Job rotation',
         'Which technique periodically moves people between assignments to expose irregularities and reduce dependency?',
+        'Moving duties between people can reveal concealed irregularities and reduce dependency on a single operator.',
       ],
       [
         'Just-in-time access',
         'What arrangement grants elevated rights for a limited approved interval instead of continuously?',
+        'An approved elevation expires at the end of the work window. This reduces exposure from continuously available privileges.',
       ],
     ],
     cases: [
@@ -2171,10 +2841,26 @@ const lessons = [
     body: 'Track sensitive media while issued, transported, stored and retired. Encrypt portable copies, restrict physical access, manage recovery material separately and verify retrieval. Preserve archives for authorized retention. Keep backups for operational restoration.',
     tip: 'An archive may be searchable for years without meeting a two-hour recovery target. Define the purpose of each copy.',
     cards: [
-      ['Archive', 'What long-term collection preserves records for historical or retention purposes?'],
-      ['Backup', 'What protected copy is primarily intended to restore operations after loss?'],
-      ['Media inventory', 'What record tracks the identity, location and assignment of removable storage?'],
-      ['Offline copy', 'What kind of copy is disconnected from routine production network access?'],
+      [
+        'Archive',
+        'What long-term collection preserves records for historical or retention purposes?',
+        'A retention copy preserves material for historical or compliance needs. Its retrieval time may exceed a service recovery deadline.',
+      ],
+      [
+        'Backup',
+        'What protected copy is primarily intended to restore operations after loss?',
+        'Restoration is the purpose of this copy. Check usability by recovering data and verifying the resulting service.',
+      ],
+      [
+        'Media inventory',
+        'What record tracks the identity, location and assignment of removable storage?',
+        'Track identifiers, assignments and location so a missing drive can be traced through its last recorded handoff.',
+      ],
+      [
+        'Offline copy',
+        'What kind of copy is disconnected from routine production network access?',
+        'Disconnecting a copy limits exposure through ordinary online paths. Test that authorized staff can retrieve and use it when needed.',
+      ],
     ],
     cases: [
       [
@@ -2193,16 +2879,29 @@ const lessons = [
     id: '7.6',
     title: 'Choose an incident response action',
     ch: '17',
-    refs: ['ir', 'd7'],
+    refs: ['ir', 'd7', 'logmgmt'],
     body: 'Prepare roles, authority and communications in advance. Validate the signal and estimate impact. Limit ongoing harm, remove the cause, restore trusted service and monitor. Feed lessons back into controls. Activities can overlap as evidence develops.',
     tip: 'Look at what is known and what is still happening. An active confirmed incident may need immediate authorized containment before a full root cause analysis.',
     cards: [
-      ['Triage', 'What activity validates an alert and assigns priority based on impact and urgency?'],
-      ['Containment', 'Which response objective limits ongoing harm or spread?'],
-      ['Eradication', 'Which response objective removes the cause and remaining unwanted components?'],
+      [
+        'Triage',
+        'What activity validates an alert and assigns priority based on impact and urgency?',
+        'Assess credibility, urgency and scope so that the team can allocate attention. An unusual signal may have an innocent explanation.',
+      ],
+      [
+        'Containment',
+        'Which response objective limits ongoing harm or spread?',
+        'Limit immediate spread or damage under the response plan. This can buy time for deeper investigation.',
+      ],
+      [
+        'Eradication',
+        'Which response objective removes the cause and remaining unwanted components?',
+        'Remove the unwanted components and address the underlying cause before relying on the environment again.',
+      ],
       [
         'Recovery',
         'Which incident response objective restores trustworthy service and monitors return to operation?',
+        'Restore from a trustworthy state, validate business function and monitor for a return of the incident.',
       ],
     ],
     cases: [
@@ -2215,12 +2914,12 @@ const lessons = [
         'Active spread and explicit authority make containment urgent. Do not delay solely for complete attribution.',
       ],
       [
-        'A service has been restored after remediation. Which next action best helps detect recurrence?',
-        'Check for recurrence and normal service',
-        'Immediately discard the incident records',
-        'Disable logging to reduce overhead',
-        'Mark all related alerts as expected',
-        'Restoration is followed by verification and monitoring. Later lessons should improve prevention and response.',
+        'An incident has been contained and a known-good service restored. Which evidence best supports closing the recovery phase?',
+        'Verified business transactions and monitoring showing expected behavior',
+        'A record that the original isolation action completed',
+        'An updated incident communication plan',
+        'A scheduled lessons-learned meeting',
+        'An application can be online yet unable to serve users. Check normal transactions with the owner and monitor for recurrence. Isolation records cover containment, and a planned meeting supplies no evidence about service health.',
       ],
       [
         'Monitoring flags a single unusual sign-in with conflicting location information. No additional harm is evident. What should the responder do next?',
@@ -2242,12 +2941,25 @@ const lessons = [
     body: 'Choose the control location and purpose. An intrusion detection system (IDS) reports activity. An inline intrusion prevention system (IPS) can block traffic. Endpoint detection and response (EDR) gives device-level visibility. Extended detection and response (XDR) connects signals across multiple security layers.',
     tip: 'A passive sensor cannot drop traffic it never controls. Consider the availability impact and false positives of automatic enforcement.',
     cards: [
-      ['IDS', 'Which network control primarily reports suspicious activity without directly blocking it?'],
-      ['IPS', 'Which inline network control can automatically drop traffic matching prevention policy?'],
-      ['EDR', 'Which capability emphasizes endpoint telemetry, investigation and host response?'],
+      [
+        'IDS',
+        'Which network control primarily reports suspicious activity without directly blocking it?',
+        'An intrusion detection system can alert on observed traffic. A passive copy gives the sensor no direct control over the original packets.',
+      ],
+      [
+        'IPS',
+        'Which inline network control can automatically drop traffic matching prevention policy?',
+        'An intrusion prevention system placed in the traffic path can enforce a block. Consider what a false positive would interrupt.',
+      ],
+      [
+        'EDR',
+        'Which capability emphasizes endpoint telemetry, investigation and host response?',
+        'Endpoint detection and response focuses on device events and authorized host actions. It can help investigate a specific workstation.',
+      ],
       [
         'XDR',
         'Which approach integrates detection and response across domains such as endpoint, identity and email?',
+        'Extended detection and response links evidence across multiple security layers. An identity event and a device event may be related.',
       ],
     ],
     cases: [
@@ -2271,16 +2983,26 @@ const lessons = [
     body: 'Inventory affected assets. Combine technical severity with actual exposure, exploitation evidence, criticality and existing safeguards. Test, stage the change, prepare rollback, deploy and verify effective versions. Record deferrals and compensating measures.',
     tip: 'Install success and remediation success are different claims. Check actual state and residual risk.',
     cards: [
-      ['Exposure', 'What factor describes how reachable an affected component is to a relevant threat?'],
+      [
+        'Exposure',
+        'What factor describes how reachable an affected component is to a relevant threat?',
+        'Consider whether the threat can reach the affected function. An external service and an isolated test system have different exposure.',
+      ],
       [
         'Exploitability',
         'What factor describes the practical feasibility of taking advantage of a weakness?',
+        'Assess whether the conditions required for the weakness to matter are present. Reachability alone leaves this question open.',
       ],
       [
         'Remediation validation',
         'What step checks that a corrective action actually removed the reported condition?',
+        'Check the resulting effective state after deployment. A successful installation message can coexist with an outdated running service.',
       ],
-      ['Rollback plan', 'What predefined approach returns a failed deployment to a known working state?'],
+      [
+        'Rollback plan',
+        'What predefined approach returns a failed deployment to a known working state?',
+        'Prepare and test a safe return path before deploying. Define which conditions should trigger that decision.',
+      ],
     ],
     cases: [
       [
@@ -2303,15 +3025,25 @@ const lessons = [
     body: 'Record purpose, impact, dependencies, testing, authority and fallback. Use the defined emergency path when normal lead time is unsafe. Log decisions, validate after deployment and perform retrospective review. Update documentation and baselines when applicable.',
     tip: 'Emergency procedures shorten the approval path while preserving accountability.',
     cards: [
-      ['Change request', 'What record starts a proposed modification and captures its business rationale?'],
+      [
+        'Change request',
+        'What record starts a proposed modification and captures its business rationale?',
+        'The initial record captures purpose, scope and justification so reviewers can evaluate the proposed work.',
+      ],
       [
         'Impact analysis',
         'What review examines the dependencies, security implications and disruption a change could cause?',
+        'Trace dependencies to determine what could change for the business, its data and the services it relies on.',
       ],
-      ['Emergency change', 'What expedited modification follows a predefined urgent authorization path?'],
+      [
+        'Emergency change',
+        'What expedited modification follows a predefined urgent authorization path?',
+        'The urgent path shortens the approval cycle while retaining authority, evidence and a later review.',
+      ],
       [
         'Post-implementation review',
         'What review compares actual outcomes with expectations after deployment?',
+        'Compare expected outcomes with actual behavior after deployment. Record side effects and actions to prevent recurrence.',
       ],
     ],
     cases: [
@@ -2331,25 +3063,29 @@ const lessons = [
     id: '7.10',
     title: 'Recovery strategies and backups',
     ch: '18',
-    refs: ['bc', 'd7', 'p1', 'backup'],
+    refs: ['bc', 'd7', 'p1', 'backup', 'drcloud'],
     body: 'A full backup captures the selected dataset. An incremental saves changes since the previous applicable backup. A differential captures changes since the last full. Hot sites have ready infrastructure, warm sites need some preparation and cold sites need substantial setup. Immutable retention limits alteration for a defined period.',
-    tip: 'Replication helps availability but can copy bad changes. Keep recoverable history and prove restoration against time and data objectives.',
+    tip: 'Replication helps availability but can copy bad changes. Keep recoverable history and test restoration against time and data objectives.',
     cards: [
       [
         'Incremental backup',
         'Which traditional backup type requires all successive change sets after the last full to restore a sequence?',
+        'Each traditional incremental contains changes since the previous applicable backup. Restore the full copy and every required link in order.',
       ],
       [
         'Differential backup',
         'Which traditional backup stores all changes since the last full, even after another such backup?',
+        'Each differential accumulates changes since the full copy. Restoring the full and the latest differential replaces the longer incremental chain.',
       ],
       [
         'Warm site',
         'Which recovery location has partial infrastructure and still needs configuration or data restoration?',
+        'Some capacity is already available, but configuration or restoration remains. Validate actual recovery time with a realistic exercise.',
       ],
       [
         'Immutable backup',
         'What backup is protected from alteration or deletion through its configured retention interval?',
+        'Retention controls prevent alteration or deletion for a defined interval. Separately test that the protected copy is usable.',
       ],
     ],
     cases: [
@@ -2367,7 +3103,7 @@ const lessons = [
         'A vacant cold site with power',
         'An equipment purchase agreement alone',
         'A warehouse containing archived media',
-        'A short RTO requires usable capacity and current data. Still test end-to-end failover and independent backups.',
+        'Ready infrastructure and current data make this the best candidate for rapid recovery. Check the time to restore against RTO and the age of restored data against RPO separately.',
       ],
       [
         'A database replicates immediately to a second region. An operator deletes a customer table by mistake and the remote copy changes too. What is missing?',
@@ -2386,6 +3122,19 @@ const lessons = [
         'A separate control boundary and retention protection limit deletion. Test restoration to confirm the copies remain usable.',
         2027,
       ],
+      [
+        'A replicated service meets its outage target. A user error silently corrupted records on both sites yesterday. The business needs a consistent state immediately before the error. Which capability most directly meets that need?',
+        'Validated point-in-time recovery using retained history from before the error',
+        'Synchronous replication to a third region using the same update stream',
+        'A faster automated failover to the current standby',
+        'A new immutable snapshot taken after the corruption was discovered',
+        'The missing capability is a return to a known-good earlier state. Validate the restored data and determine how to reconcile subsequent legitimate work.',
+        [
+          'Another current copy would also receive the unwanted change. Geographic redundancy covers a different failure.',
+          'Switching faster improves continuity but exposes the same bad records.',
+          'Immutability protects the selected version. The proposed snapshot already contains the corruption.',
+        ],
+      ],
     ],
     example:
       'A full copy runs Friday, then a differential on Saturday and another on Sunday. Sunday restoration needs Friday and Sunday. With traditional daily incrementals, Saturday is also required. A failed link in that sequence can make the restoration incomplete.',
@@ -2394,16 +3143,29 @@ const lessons = [
     id: '7.11',
     title: 'Execute recovery in dependency order',
     ch: '18',
-    refs: ['bc', 'control', 'd7'],
+    refs: ['bc', 'control', 'd7', 'drcloud'],
     body: 'Define who declares a disaster and how teams communicate when normal channels fail. Recover dependencies in a validated sequence. Verify trustworthy data and business function before switching users. Plan return to the primary environment and capture lessons.',
     tip: 'A critical application may depend on less visible services such as name resolution, time, identity and storage.',
     cards: [
-      ['Disaster declaration', 'What authorized decision activates the formal disaster recovery process?'],
-      ['Failover', 'What transition moves service to an alternate resource following a disruption?'],
-      ['Failback', 'What controlled transition returns service to the primary environment?'],
+      [
+        'Disaster declaration',
+        'What authorized decision activates the formal disaster recovery process?',
+        'A designated authority invokes the plan when agreed conditions are met. Record that decision and notify the response teams.',
+      ],
+      [
+        'Failover',
+        'What transition moves service to an alternate resource following a disruption?',
+        'Switch to the alternate resource, then confirm that users can complete critical transactions.',
+      ],
+      [
+        'Failback',
+        'What controlled transition returns service to the primary environment?',
+        'A controlled return requires a stable primary environment, reconciled data and a tested transition plan.',
+      ],
       [
         'Recovery runbook',
         'What document gives ordered operational steps, owners and validation criteria for restoration?',
+        'A responder should be able to follow the sequence, identify dependencies and check completion at each step.',
       ],
     ],
     cases: [
@@ -2423,25 +3185,29 @@ const lessons = [
     id: '7.12',
     title: 'Test the recovery plan',
     ch: '18',
-    refs: ['bc', 'd7'],
+    refs: ['bc', 'd7', 'exercise'],
     body: 'A checklist review examines documents. A tabletop walks a scenario through decisions. A parallel test runs alternate processing while primary operations continue. A full interruption deliberately switches live service. Define success measures, record gaps and retest.',
     tip: 'Select the least disruptive method that actually supplies the evidence requested. A discussion cannot demonstrate measured throughput.',
     cards: [
       [
         'Checklist review',
         'Which method asks participants to inspect documented recovery tasks for completeness?',
+        'Reviewers inspect the plan for missing tasks, outdated contacts or gaps. The review does not measure real processing capacity.',
       ],
       [
         'Tabletop exercise',
         'Which discussion-based exercise rehearses decisions without operating recovery equipment?',
+        'Participants talk through decisions, escalation and coordination using a scenario. The equipment can remain untouched.',
       ],
       [
         'Parallel test',
         'Which test runs alternate processing alongside the still-operating primary service?',
+        'Run representative work on the alternate environment while the primary continues service. Compare results and capacity.',
       ],
       [
         'Full interruption test',
         'Which exercise deliberately transfers actual production operations away from the primary site?',
+        'Real operations move away from the primary site. This needs explicit authorization, safety controls and a fallback plan.',
       ],
     ],
     cases: [
@@ -2453,6 +3219,19 @@ const lessons = [
         'Full interruption',
         'Only parallel operation exercises the alternate capacity while preserving the primary service for users.',
       ],
+      [
+        'A billing team has agreed on disaster roles in a tabletop. It now needs measured evidence that the recovery site can complete a full billing cycle on time. Production must remain the system of record and customers must see no duplicate charges. Which exercise fits?',
+        'Run an isolated parallel cycle with representative data, suppress external effects and compare results',
+        'Conduct a second time-boxed tabletop using the documented throughput figures',
+        'Move live billing to the alternate site for a controlled interruption exercise',
+        'Run a restore-only test and compare its duration with the billing deadline',
+        'Parallel processing can measure both correctness and capacity without moving production. Isolating outputs prevents real charges from a rehearsal.',
+        [
+          'Discussing timing estimates does not measure the processing capacity of the recovery environment.',
+          'A live cutover exercises more of the path but violates the requirement to keep production authoritative.',
+          'Data availability is a prerequisite. The service still has to process a complete cycle within the limit.',
+        ],
+      ],
     ],
     example:
       "A discussion checks who can declare a disaster. A parallel exercise checks the alternate site's capacity without removing the primary. A planned full switch supplies different evidence and has greater operational consequences.",
@@ -2461,25 +3240,29 @@ const lessons = [
     id: '7.13',
     title: 'Keep the business operating',
     ch: '3, 18',
-    refs: ['bc', 'd7'],
+    refs: ['bc', 'd7', 'exercise'],
     body: 'Business continuity keeps a prioritized service running through disruption. Disaster recovery restores supporting technology. Exercise staffing, facilities, suppliers and manual workarounds as well as IT. Identify owners and deadlines for every gap.',
     tip: 'When systems are unavailable, ask how the business will continue safely and later reconcile temporary work.',
     cards: [
       [
         'Business continuity plan',
         'Which plan coordinates maintaining priority business functions through disruptions?',
+        'Coordinate people, suppliers, facilities and fallback processes to deliver priority services during disruption.',
       ],
       [
         'Disaster recovery plan',
         'Which plan focuses on restoring technology and information services following a disaster?',
+        'Restore the technology and data that business functions depend on. A workaround may be needed while restoration proceeds.',
       ],
       [
         'Manual workaround',
         'What temporary alternative allows work to continue without the standard system?',
+        'A controlled paper process can keep orders moving during an outage. Protect the forms and reconcile them later.',
       ],
       [
         'After-action review',
         'What structured debrief identifies lessons and assigns follow-up actions after an exercise?',
+        'Turn observations into assigned improvements with due dates and follow-up. A debrief alone leaves gaps unresolved.',
       ],
     ],
     cases: [
@@ -2506,18 +3289,22 @@ const lessons = [
       [
         'Tailgating',
         'What is entry by following an authorized individual through a secured door without separate authorization?',
+        'One person uses another person’s authorized opening to enter. A credential log may record only the first individual.',
       ],
       [
         'Anti-passback',
         'What access rule prevents a credential from registering another entry without an intervening exit?',
+        'A second entry using the same badge can be rejected until the system records an exit. This alone cannot count people crossing a doorway.',
       ],
       [
         'Access control vestibule',
         'Which controlled entry space can enforce individual passage through coordinated doors?',
+        'Coordinated doors and passage controls can restrict entry to one authorized person at a time while maintaining required emergency egress.',
       ],
       [
         'Visitor escort',
         'What process keeps a guest accompanied by an authorized person in a restricted area?',
+        'An authorized person accompanies the guest and helps maintain the boundaries of the visit.',
       ],
     ],
     cases: [
@@ -2544,12 +3331,22 @@ const lessons = [
       [
         'Life safety',
         'What takes priority when evidence collection conflicts with immediate danger to people?',
+        'Follow the emergency instructions first and document any interruption to evidence collection when everyone is safe.',
       ],
-      ['Muster point', 'What designated location helps account for personnel after evacuation?'],
-      ['Duress signal', 'What prearranged discreet alert indicates that someone is being coerced?'],
+      [
+        'Muster point',
+        'What designated location helps account for personnel after evacuation?',
+        'A designated assembly area allows the responsible team to account for people and flag anyone missing.',
+      ],
+      [
+        'Duress signal',
+        'What prearranged discreet alert indicates that someone is being coerced?',
+        'A discreet, prearranged indication of coercion initiates the organization’s approved response.',
+      ],
       [
         'Emergency action plan',
         'What document identifies emergency reporting, evacuation duties and personnel accountability arrangements?',
+        'The plan assigns responsibilities for reporting danger, evacuating and accounting for people. Staff must know their roles in advance.',
       ],
     ],
     cases: [
@@ -2569,19 +3366,29 @@ const lessons = [
     id: '8.1',
     title: 'Build security into delivery',
     ch: '20',
-    refs: ['ssdf', 'samm', 'd8'],
+    refs: ['ssdf', 'samm', 'd8', 'verify'],
     body: 'Start with security requirements and misuse cases. Review the design before implementation, check code and dependencies during development, verify the release and maintain it after deployment. Iterative teams repeat these activities for each change. A maturity model helps decide what to improve next.',
     tip: 'Moving checks earlier reduces expensive rework. Production monitoring and response still matter after release.',
     cards: [
-      ['Shift left', 'What strategy brings security feedback earlier in the development lifecycle?'],
+      [
+        'Shift left',
+        'What strategy brings security feedback earlier in the development lifecycle?',
+        'Move appropriate checks toward requirements and design to catch errors before they are costly to correct. Keep checks after deployment too.',
+      ],
       [
         'DevSecOps',
         'What approach integrates security responsibilities into development, delivery and operations?',
+        'Development, security and operations share responsibility throughout delivery. Integrate feedback into normal work and release decisions.',
       ],
-      ['OWASP SAMM', 'Which OWASP model helps measure and improve software assurance maturity?'],
+      [
+        'OWASP SAMM',
+        'Which OWASP model helps measure and improve software assurance maturity?',
+        'The Software Assurance Maturity Model helps an organization evaluate its practices and decide which capability to improve next.',
+      ],
       [
         'Acceptance criteria',
         'What testable conditions establish that a feature meets agreed security requirements?',
+        'Turn the requirement into an observable pass condition. For example, a requester cannot approve the same transaction.',
       ],
     ],
     cases: [
@@ -2618,25 +3425,29 @@ const lessons = [
     id: '8.2a',
     title: 'Protect the build and release path',
     ch: '20',
-    refs: ['ssdf', 'supply', 'd8', 'a2', 'pipeline'],
+    refs: ['ssdf', 'supply', 'd8', 'a2', 'pipeline', 'slsa'],
     body: 'Treat build infrastructure, repositories and dependencies as production assets. Require reviewed changes, isolate jobs, limit token permissions and preserve artifact identity from build through deployment. Separate untrusted contributions from privileged release steps.',
     tip: 'A trusted source review does not help if a different artifact is deployed. Trace the exact approved output.',
     cards: [
       [
         'Continuous integration (CI)',
         'Which practice frequently combines changes and runs automated build and test checks?',
+        'Frequent merges trigger automated checks. The early feedback helps locate integration failures before a release decision.',
       ],
       [
         'Continuous delivery',
         'Which practice maintains a releasable build while allowing a separate production approval?',
+        'After automated checks, the build is ready for release. A separate decision can still control when users receive it.',
       ],
       [
         'Continuous deployment',
         'Which practice automatically sends successful changes to production without a separate manual release decision?',
+        'A change that satisfies the pipeline’s release conditions goes directly to production without a separate manual gate.',
       ],
       [
         'Artifact provenance',
         'What evidence relates the delivered build to its source, builder and process?',
+        'Trace the output to its source and build environment. This helps establish whether the artifact being deployed is the one reviewed.',
       ],
     ],
     cases: [
@@ -2656,6 +3467,19 @@ const lessons = [
         'Require contributors to use one operating system',
         'A test can execute contributed code. Isolating it from credentials and release authority protects the deployment boundary.',
       ],
+      [
+        'A product team has an accurate component list and a reviewed source commit. An auditor asks whether the exact binary promoted to production came from that source via the approved builder. What evidence is strongest?',
+        'Verified build provenance linking the deployed artifact to that commit and builder',
+        'The release-specific list of third-party package names and versions',
+        'A second reviewer’s sign-off on the source change',
+        'Successful acceptance tests on a different build of the same version',
+        'Provenance connects a particular output to the inputs and process that produced it. Verify that the evidence identifies the actual deployed artifact.',
+        [
+          'A component inventory answers what is included. It need not identify the builder or prove the link to this binary.',
+          'Source approval establishes review. It leaves the route from source to the running artifact unverified.',
+          'A version label alone cannot establish identical outputs. A successful test of another artifact leaves the gap open.',
+        ],
+      ],
     ],
     example:
       'A team builds once, records the artifact and promotes that same verified output after an independent approval. That is consistent with continuous delivery. Removing the separate release decision in a successful automated pipeline moves toward continuous deployment.',
@@ -2664,25 +3488,29 @@ const lessons = [
     id: '8.2b',
     title: 'Choose a software test',
     ch: '20, 21',
-    refs: ['asvs', 'd8'],
+    refs: ['asvs', 'd8', 'reviewcode', 'deps', 'depgraph', 'verify'],
     body: 'Static testing examines source or compiled artifacts without executing the application. Dynamic testing observes a running system. Interactive testing instruments the running application. Composition analysis inventories components and can identify known dependency risk.',
     tip: 'Pick by the evidence you need. Examining dependencies answers a different question from observing run-time behavior.',
     cards: [
       [
         'Static analysis (SAST)',
         'Which method examines application code without needing a running instance?',
+        'Static application security testing can examine source or compiled artifacts before a running service is available.',
       ],
       [
         'Dynamic testing (DAST)',
         "Which method observes an executing application's externally visible behavior without internal instrumentation?",
+        'Dynamic application security testing observes how a running service responds from the outside. It can reveal behavior specific to the deployed configuration.',
       ],
       [
         'Interactive testing (IAST)',
         'Which method observes internal application behavior through instrumentation while tests run?',
+        'Interactive application security testing combines a running application with internal instrumentation, giving visibility into exercised code paths.',
       ],
       [
         'Software composition analysis (SCA)',
         'Which method identifies third-party libraries and checks versions against known component issues?',
+        'An inventory of third-party components and versions can be checked against advisories. Determine whether the affected version actually shipped.',
       ],
     ],
     cases: [
@@ -2718,17 +3546,30 @@ const lessons = [
     id: '8.3',
     title: 'Measure software assurance',
     ch: '20',
-    refs: ['asvs', 'metrics', 'd8'],
+    refs: ['asvs', 'metrics', 'd8', 'verify', 'confirm'],
     body: 'Define verifiable requirements and connect them to review, test and production evidence. Track significant defects that escaped, recurrence after fixes and how quickly teams resolve risk. Interpret rates using consistent populations and severity.',
     tip: 'More findings can reflect improved testing. Confirm scope and compare risk outcomes before judging the program.',
     cards: [
-      ['Defect escape', 'What term describes a problem missed by earlier checks and found after release?'],
-      ['Verification', 'What process checks whether a product meets its specified requirements?'],
+      [
+        'Defect escape',
+        'What term describes a problem missed by earlier checks and found after release?',
+        'A problem reaching production escaped the earlier checks. Check the release size, severity and detection coverage before comparing teams.',
+      ],
+      [
+        'Verification',
+        'What process checks whether a product meets its specified requirements?',
+        'Compare implementation with a written requirement. Passing this check leaves the separate question of whether that requirement meets user needs.',
+      ],
       [
         'Validation',
         'What process evaluates whether the system supports the intended use and stakeholder needs?',
+        'Test whether the result supports its intended real-world use. A technically compliant workflow can still be unsuitable for users.',
       ],
-      ['Root cause analysis', 'What discipline identifies why a class of defects keeps recurring?'],
+      [
+        'Root cause analysis',
+        'What discipline identifies why a class of defects keeps recurring?',
+        'Investigate the common reason defects recur across features. Correcting a shared design or process can prevent repeated local fixes.',
+      ],
     ],
     cases: [
       [
@@ -2755,25 +3596,29 @@ const lessons = [
     id: '8.4',
     title: 'Assess acquired software',
     ch: '20',
-    refs: ['supply', 'ssdf', 'd8'],
+    refs: ['supply', 'ssdf', 'd8', 'cloudmodels', 'deps'],
     body: 'Commercial, open-source and hosted software each introduce dependencies. Evaluate data access, provenance, maintenance history, update commitments, licensing and exit options. Require appropriate evidence and reassess after material changes.',
     tip: 'Acquisition changes who develops the product. Your organization still decides whether its use creates acceptable risk.',
     cards: [
       [
         'Commercial off-the-shelf (COTS)',
         'What term describes a prebuilt commercial product acquired for general use?',
+        'A prebuilt commercial product may be deployed widely. Assess vendor support, updates and fit before accepting it.',
       ],
       [
         'Software as a service (SaaS)',
         'Which model delivers an application operated by the provider and accessed by customers?',
+        'The provider operates the application. The customer still has responsibilities such as assigning access and configuring data sharing.',
       ],
       [
         'Source code escrow',
         'What arrangement can release deposited source under agreed conditions if a supplier fails?',
+        'Agreed release conditions can give a customer access to deposited source. Check buildability and the right to maintain it.',
       ],
       [
         'Exit plan',
         'What addresses how to move information, terminate integrations and verify supplier deletion at contract end?',
+        'Plan the final export, migration, access removal and evidence of deletion before the customer becomes dependent on the provider.',
       ],
     ],
     cases: [
@@ -2801,25 +3646,29 @@ const lessons = [
     id: '8.5',
     title: 'Secure data handling in code',
     ch: '20, 21',
-    refs: ['safe', 'authz', 'log', 'd8'],
+    refs: ['safe', 'authz', 'log', 'd8', 'encoding', 'inputcheck'],
     body: 'Validate inputs at trusted boundaries, separate instructions from data, encode output for its destination and check authorization on every protected object. Keep diagnostics useful without exposing secrets. Use maintained libraries and memory-safe options where practical.',
     tip: 'A hidden interface control is a user experience choice. The service receiving a request must independently enforce the rule.',
     cards: [
       [
         'Input validation',
         'What checks whether submitted values meet the required type, size and business constraints?',
+        'Check both format and meaning. A valid calendar date can still violate a rule requiring an end date after the start.',
       ],
       [
         'Parameterized query',
         'Which database technique keeps statement structure separate from bound data values?',
+        'Bind values separately from the statement structure. A legitimate apostrophe in a name can then remain part of the value.',
       ],
       [
         'Output encoding',
         'Which control represents data safely for the specific context where it is rendered?',
+        'Representation depends on the rendering destination. A text node, a URL and an attribute have different handling requirements.',
       ],
       [
         'Object-level authorization',
         'What check determines whether this user may perform this action on this particular record?',
+        'The server must authorize the requested operation on the particular record. A valid login establishes only who made the request.',
       ],
     ],
     cases: [
@@ -2846,6 +3695,19 @@ const lessons = [
         'Eliminate all event records for authenticated requests',
         'Allow the support team to retrieve raw tokens for every error',
         'Credentials generally do not belong in logs. Limited identifiers and timestamps can retain correlation value without storing reusable secrets.',
+      ],
+      [
+        'A support application accepts valid customer names in multiple languages, including apostrophes. Database values are already bound as parameters. A new view places those names in an HTML text node. Which control most directly addresses that output boundary?',
+        'Use a text-only rendering API or the correct HTML text encoding',
+        'Restrict names to ASCII letters during input validation',
+        'Bind the name again as a database parameter when querying the record',
+        'Apply URL component encoding to every name before storing it',
+        'The destination is text in a page. Choose a safe text renderer or encode for that context at the point of output.',
+        [
+          'This would reject legitimate names and still leaves safe handling at the rendering destination unresolved.',
+          'Parameter binding protects the database statement. It does not tell the browser how to treat text in the new view.',
+          'URL component encoding is for a different destination. Early universal encoding can corrupt data or cause double encoding.',
+        ],
       ],
     ],
     example:
